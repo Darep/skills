@@ -1,0 +1,9 @@
+# Local conventions
+
+Copy to `local.md` (gitignored) next to `SKILL.md`. Keep it short: say
+when to do what, and point to the tool that knows how.
+
+- Start: find this project's item in my task tracker (`<tool>`); offer to
+  create one if missing.
+- End: update the tracker item from "Next" and "Now".
+- Close: close the tracker item and open reminders, with my OK.

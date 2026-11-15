@@ -12,6 +12,7 @@ These are the LLM skills that I use.
 - [falsify](skills/falsify/SKILL.md) - Reality-check review or LLM findings against real code, callers, and operational probability, moving improbable or unreachable ones to Dismissed.
 - [macos-reminders](skills/macos-reminders/SKILL.md) - Create reminders in the macOS Reminders app at a given date and time.
 - [nitpickle](skills/nitpickle/SKILL.md) - Spawn a subagent for a thorough final quality review.
+- [project-plan](skills/project-plan/SKILL.md) - Run a multi-session project from a checked plan and append-only log in `docs/plans/<slug>/`. A lighter take on aakso's [workbook-skill](https://git.services.upcloud.com/aakso/workbook-skill).
 - [run-ai-clis](skills/run-ai-clis/SKILL.md) - Teach agent to call Codex, OpenCode, and Claude Code so the LLM doesn't resort to guessing or wasting time figuring it out.
 - [workday](skills/workday/SKILL.md) - Track tasks as markdown files in `~/work/workday`: start, update and finish tasks, standups, and syncing.
 
