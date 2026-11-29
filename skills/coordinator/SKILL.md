@@ -1,35 +1,41 @@
 ---
 name: coordinator
 description: >
-  Run a T3 project: this thread is the coordinator, threads do the work and
+  Coordinate a T3 project or a named scope within it. Threads do the work and
   report back, and the project keeps instructions, memory, a library and
   routines. Also sends work from any other thread to a project's coordinator,
   and gives an overview of every project. Use when the user runs
-  /coordinator or /coordinator all, says "be the coordinator", "send this to
-  the coordinator", asks what's going on across projects, or asks to plan
+  /coordinator with or without a scope, /coordinator all, says "be the coordinator",
+  asks for a coordinator handoff or cross-project overview, or asks to plan
   and dispatch work across threads for a project. Requires T3 Code's
   orchestration tools.
 ---
 
 # Coordinator
 
-A project is one coordinating conversation plus the threads it starts. The coordinator decides
-what becomes a thread, tracks every thread, checks what comes back, and keeps the project's
-memory. Threads are the workers: each is a separate session with its own context that does one
-piece of work and reports back. The coordinator answers quick questions itself and stays light, so
-it can run for weeks.
+A project can have a project-wide coordinator and coordinators for named scopes. Each
+coordinator decides what becomes a thread, tracks its threads, checks what comes back,
+and keeps its own memory. Threads are the workers: each is a separate session with its own
+context that does one piece of work and reports back. The coordinator answers quick questions
+itself and stays light, so it can run for weeks.
 
 Use T3 Code's orchestration tools. If a tool needed for the current action is unavailable,
 say what that blocks.
 
 Three modes:
 
-- **Coordinate**: this thread is the project's coordinator. Most of this skill.
+- **Coordinate**: this thread coordinates the whole project or a named scope. Most of this skill.
 - **Send**: this thread is any other thread, and the user wants work handed to the coordinator.
 - **Overview**: a read-only summary across every project.
 
 `/coordinator all`, or asking what's going on across projects, is Overview. Saying "send",
 "hand off", or "tell the coordinator" is Send. Otherwise it's Coordinate.
+
+`/coordinator` selects the project-wide coordinator. Start a
+[named scope](references/project-operations.md#named-scopes) in its own top-level thread
+with `/coordinator triage`, `/coordinator performance`, or
+`/coordinator feature/search`. Include its remit after a blank line if it needs context.
+For ordinary requests and worker reports, use the current coordinator thread's scope.
 
 Read [project operations](references/project-operations.md) for Send, Overview, starting or
 restarting a coordinator, and creating or changing routines. For ordinary coordination, use
@@ -37,6 +43,8 @@ the instructions below. When briefing a PR worker, give it the absolute path to
 [PR work](references/pr-work.md) from this skill's installed location.
 
 ## The project
+
+These are the project-wide defaults. Named scopes share the same repo instructions and rules.
 
 | Part         | Where                                      | Who writes it                                   |
 | ------------ | ------------------------------------------ | ----------------------------------------------- |
@@ -140,7 +148,7 @@ thread report, summarize blockers or proposals and wait for the user's next mess
 - Async. Record the thread in memory as `running`, then end your turn. T3 starts a new
   coordinator run with the thread's report when it finishes; don't wait or poll.
 
-The brief:
+The brief (for a named scope, include its remit and substitute its memory and library paths):
 
 ```
 Project: <project> in <repo path>.
@@ -193,7 +201,7 @@ follow-up pr work.
 
 ### Threads waiting on the user
 
-On each user message, locate this project's tracked workers marked `running` in memory with
+On each user message, locate this coordinator's tracked workers marked `running` in memory with
 `t3_thread_list` (`projectId`, `includeSubagents: true`). Match by recorded link and page as
 needed. Call `t3_pending_request` with `action: "list"` and each matched worker's `threadId`.
 If `requestIds` contains a question, mark the worker `needs you` and give the user its link.
@@ -225,5 +233,5 @@ come from the user in this thread. Record the source in Threads, and read it wit
 - Follow [project operations](references/project-operations.md) when creating routines or
   starting a coordinator. Top-level threads need the user's agreement in Send mode.
   Don't change project settings.
-- One coordinator per project.
+- One coordinator for the whole project and one per named scope.
 - Don't use the workday skill.
