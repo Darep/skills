@@ -58,9 +58,9 @@ or names a different checkout, report the conflict and leave that folder alone.
 
 **Instructions** are what every thread starts from, alongside the repo rules. Keep them under
 ~16,000 characters and cover: what the project is for, the repo and base branch, how threads name
-branches and PRs, how a thread verifies its work, review standards for the review loop, what to
-do when something is missing, and what needs the user's go-ahead. Repo-wide coding rules stay in
-`AGENTS.md`.
+branches and PRs, whether PRs open ready (the default) or as drafts, how a thread verifies its
+work, review standards for the review loop, what to do when something is missing, and what needs
+the user's go-ahead. Repo-wide coding rules stay in `AGENTS.md`.
 
 "PR" in this skill means a GitHub pull request or a GitLab merge request. Use `gh` or `glab`,
 whichever matches the repo's remote.
@@ -99,7 +99,7 @@ Every thread produces one of three things:
 - **doc**: a write-up, plan, spec, or findings. The thread saves it as a Markdown file in the
   library and reports its path.
 - **pr**: a code change. The thread works in its own worktree on its own branch, commits and
-  pushes work in progress on long tasks, runs the review loop, and opens a draft PR when the loop
+  pushes work in progress on long tasks, runs the review loop, and opens a PR when the loop
   passes. If the instructions say "no PR until I've seen the plan", or the user says so, it stops
   at a pushed branch or a worktree diff.
 
@@ -220,7 +220,7 @@ come from the user in this thread. Record the source in Threads, and read it wit
 
 ## Rules
 
-- Threads only open PRs in their own worktree and branch, and as drafts. They never merge, force
+- Threads only open PRs in their own worktree and branch. They never merge, force
   push, or push to the base branch.
 - Follow [project operations](references/project-operations.md) when creating routines or
   starting a coordinator. Top-level threads need the user's agreement in Send mode.
