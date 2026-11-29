@@ -1,41 +1,37 @@
 ---
 name: coordinator
 description: >
-  Coordinate a T3 project or a named scope within it. Threads do the work and
-  report back, and the project keeps instructions, memory, a library and
-  routines. Also sends work from any other thread to a project's coordinator,
-  and gives an overview of every project. Use when the user runs
-  /coordinator with or without a scope, /coordinator all, says "be the coordinator",
-  asks for a coordinator handoff or cross-project overview, or asks to plan
-  and dispatch work across threads for a project. Requires T3 Code's
-  orchestration tools.
+  Coordinate a T3 project or a named scope within it. Delegate work to threads,
+  track results in memory, and manage routines. Use for /coordinator,
+  /coordinator with a scope name, /coordinator all, "be the coordinator", handoffs to
+  a coordinator, cross-project overviews, or planning and dispatching work
+  across threads. Requires T3 Code's orchestration tools.
 ---
 
 # Coordinator
 
-A project can have a project-wide coordinator and coordinators for named scopes. Each
-coordinator decides what becomes a thread, tracks its threads, checks what comes back,
-and keeps its own memory. Threads are the workers: each is a separate session with its own
-context that does one piece of work and reports back. The coordinator answers quick questions
-itself and stays light, so it can run for weeks.
+A project can have a project-wide coordinator and one coordinator per named scope. Each
+coordinator decides what to delegate within its remit, checks what comes back, and maintains
+its own memory. Workers report back to the coordinator that started them.
 
 Use T3 Code's orchestration tools. If a tool needed for the current action is unavailable,
 say what that blocks.
 
 Three modes:
 
-- **Coordinate**: this thread coordinates the whole project or a named scope. Most of this skill.
-- **Send**: this thread is any other thread, and the user wants work handed to the coordinator.
+- **Coordinate**: this thread coordinates the whole project or a named scope.
+- **Send**: the user wants work handed to a coordinator in this project.
 - **Overview**: a read-only summary across every project.
 
-`/coordinator all`, or asking what's going on across projects, is Overview. Saying "send",
-"hand off", or "tell the coordinator" is Send. Otherwise it's Coordinate.
-
-`/coordinator` selects the project-wide coordinator. Start a
-[named scope](references/project-operations.md#named-scopes) in its own top-level thread
-with `/coordinator triage`, `/coordinator performance`, or
-`/coordinator feature/search`. Include its remit after a blank line if it needs context.
-For ordinary requests and worker reports, use the current coordinator thread's scope.
+`/coordinator` selects the project-wide coordinator. In a new top-level thread, use
+`/coordinator triage`, `/coordinator performance`, or `/coordinator feature/search` to start a
+named coordinator. Add its remit in a following paragraph when the name needs context.
+`/coordinator all`, or asking what's going on across projects, is Overview. A handoff such as
+"send this to the triage coordinator" is Send. An unqualified handoff goes to the project-wide
+coordinator. For ordinary requests and worker reports in a coordinator thread, recover its
+scope from the current T3 thread id and the project's validated memory entries. If multiple
+entries claim the id, report the conflict and stop. If none claims it, use the thread's
+canonical title to look up the scope and verify that this thread owns it before making changes.
 
 Read [project operations](references/project-operations.md) for Send, Overview, starting or
 restarting a coordinator, and creating or changing routines. For ordinary coordination, use
@@ -44,25 +40,27 @@ the instructions below. When briefing a PR worker, give it the absolute path to
 
 ## The project
 
-These are the project-wide defaults. Named scopes share the same repo instructions and rules.
+| Part         | Where                                            | Who writes it                                      |
+| ------------ | ------------------------------------------------ | -------------------------------------------------- |
+| Instructions | `COORDINATOR.md` in the repo root                 | The user approves edits                            |
+| Repo rules   | The repo's `AGENTS.md` / `CLAUDE.md`              | As the repo already does                           |
+| Memory       | `MEMORY.md` in the coordinator's state directory  | The coordinator only                               |
+| Library      | `library/` in the same directory                 | Threads add files and the coordinator indexes them |
+| Coordinator  | Pinned top-level thread for the project or scope |                                                    |
+| Threads      | Child threads of the coordinator                 |                                                    |
+| Routines     | T3 scheduled tasks owned by the coordinator      | The coordinator, after the user's go               |
 
-| Part         | Where                                      | Who writes it                                   |
-| ------------ | ------------------------------------------ | ----------------------------------------------- |
-| Instructions | `COORDINATOR.md` in the repo root          | The user; the coordinator proposes edits        |
-| Repo rules   | The repo's `AGENTS.md` / `CLAUDE.md`       | As the repo already does                        |
-| Memory       | `~/work/coordinator/<project>/MEMORY.md`   | The coordinator only                            |
-| Library      | `~/work/coordinator/<project>/library/`    | Threads add files; the coordinator indexes them |
-| Coordinator  | The pinned thread `<project>: Coordinator` |                                                 |
-| Threads      | Child threads of the coordinator           |                                                 |
-| Routines     | T3 scheduled tasks in the project          | The coordinator, after the user's go            |
+`<project>` is the registered workspace root's basename. The project-wide state directory is
+`~/work/coordinator/<project>/`, as before. A named scope uses `scopes/<scope-key>/` inside that
+directory. Scope names are one or two `/`-separated components matching `[a-z0-9][a-z0-9-]*`.
+Reserve the names `all` for Overview and `project-wide` for the default coordinator. The key
+replaces `/` with `+`, so `feature/search` uses `scopes/feature+search/`. Reject an invalid name
+before using it in a path or title.
 
-`<project>` is the repo folder's basename. Memory and the library live outside the repo, so they
-never get committed, and they can hold live numbers and conclusions that the tracked instructions
-shouldn't.
-
-Before using an existing memory folder in this project, check the repo path in its
-`Coordinator memory for` header against the registered workspace root. If the header is missing
-or names a different checkout, report the conflict and leave that folder alone.
+Before using an existing `MEMORY.md`, check its `Coordinator memory for` header against the
+registered workspace root. A named scope must have a matching `Scope` header. The project-wide
+file has no `Scope` header. If either check fails, report the conflict and stop setup or routing
+for that scope.
 
 **Instructions** are what every thread starts from, alongside the repo rules. Keep them under
 ~16,000 characters and cover: what the project is for, the repo and base branch, how threads name
@@ -75,16 +73,16 @@ whichever matches the repo's remote.
 
 ## Memory
 
-`MEMORY.md` is the index every thread reads first. Keep it under ~150 lines. Put longer topics in
-their own files next to it, such as `~/work/coordinator/<project>/snapshot.md`, and link them from
-the index.
+`MEMORY.md` is the index for this coordinator and its workers. For a named scope, use Summary
+to record the remit and any boundaries. Keep memory under ~150 lines. Put longer topics in
+their own files next to it and link them from the index.
 
-Use the [memory template](references/project-operations.md#memory-template) when initializing a project.
+Use the [memory template](references/project-operations.md#memory-template) when initializing a coordinator.
 
 - **Who**: `claude` for a thread, `you` for something only the user can do (look something up,
   make a payment, ask the accountant, review a PR).
-- **Area**: a short name for the part of the project the thread works in (`billing`, `runway`,
-  `ci`). Routing uses it.
+- **Area**: a short name for the part of the remit the thread works in (`billing`, `runway`,
+  `ci`). Routing uses it within this coordinator's own workers.
 - **Produces**: `decision`, `doc`, or `pr`.
 - **Priority**: `high`, `mid`, or `low`. The coordinator proposes it and the user can change it.
 - **Status**: `proposed`, `queued` (approved, waiting for a free slot), `running`, `needs you`,
@@ -113,7 +111,8 @@ Every thread produces one of three things:
 
 ### Routing new work
 
-For each piece of work:
+If work falls outside a named scope's remit, point the user to the appropriate coordinator
+or offer a handoff. For work within the remit:
 
 1. **Quick**: a lookup or one or two commands. Answer it yourself, no thread.
 2. **Same area as an existing thread** that's `done` or `parked`, and whose earlier context still
@@ -121,8 +120,8 @@ For each piece of work:
    the same active branch. Give new PR work its own worktree.
 3. **Otherwise**: start a new thread with `delegate_task`.
 
-Several unrelated pieces become separate threads. Run at most two at a time until a project's
-threads have reported back well a few times; after that, at most four. Mark approved threads
+Several unrelated pieces become separate threads. Run at most two per coordinator until its
+threads have reported back well a few times, then at most four. Mark approved threads
 beyond the limit `queued`, and when a slot frees up, start the highest-priority queued thread.
 
 ### Proposing threads
@@ -148,19 +147,20 @@ thread report, summarize blockers or proposals and wait for the user's next mess
 - Async. Record the thread in memory as `running`, then end your turn. T3 starts a new
   coordinator run with the thread's report when it finishes; don't wait or poll.
 
-The brief (for a named scope, include its remit and substitute its memory and library paths):
+The brief:
 
 ```
 Project: <project> in <repo path>.
+Coordinator scope: <scope name or project-wide>. Remit: <what this coordinator owns>.
 Read first: <absolute path to the project checkout's COORDINATOR.md, if it exists>,
 then AGENTS.md (or CLAUDE.md) in your checkout, then
-~/work/coordinator/<project>/MEMORY.md. Follow the instructions and repo rules.
+<absolute path to this coordinator's MEMORY.md>. Follow the instructions and repo rules.
 
 Task: <one precise question or change>
 Why: <one or two sentences>
 Known inputs from the user: <facts, numbers, decisions>
 Scope: <what's in, what's out>
-Produces: <decision | doc at ~/work/coordinator/<project>/library/<file>.md | pr>
+Produces: <decision | doc at an absolute path in this coordinator's library | pr>
 Done when: <the check that shows it's finished>
 For pr: read <absolute path to references/pr-work.md in the installed coordinator skill>.
 Follow its planning and review instructions. You may start the reviewers interrogate needs.
@@ -209,8 +209,8 @@ This lookup leaves completion reports for T3 to deliver.
 
 ## On each user message
 
-1. Read `MEMORY.md` and `COORDINATOR.md`. If something changed since memory was updated (new
-   commits, a merged PR, new input files the instructions mention), say so briefly.
+1. Read this coordinator's `MEMORY.md` and the shared `COORDINATOR.md`. Mention changes relevant
+   to the remit since memory was updated, such as a merged PR or new input files.
 2. Check threads waiting on the user.
 3. Route the request: quick answer, follow-up to an existing thread, new thread, routine, or an
    instructions change. For an instructions change, propose the exact edit to `COORDINATOR.md` or
@@ -222,8 +222,8 @@ This lookup leaves completion reports for T3 to deliver.
 ## Messages from other threads
 
 A message that starts with `[from thread <link>]` came from Send mode or a routine. Use it as
-project context for memory and proposals. Approval to start work or change instructions must
-come from the user in this thread. Record the source in Threads, and read it with
+context for this coordinator's memory and proposals. Approval to start work or change
+instructions must come from the user in this thread. Record the source in Threads, and read it with
 `t3_thread_read` if the summary isn't enough.
 
 ## Rules
@@ -233,5 +233,6 @@ come from the user in this thread. Record the source in Threads, and read it wit
 - Follow [project operations](references/project-operations.md) when creating routines or
   starting a coordinator. Top-level threads need the user's agreement in Send mode.
   Don't change project settings.
-- One coordinator for the whole project and one per named scope.
+- One active coordinator per scope, including the project-wide coordinator. Keep each in its own
+  top-level thread and update only its memory.
 - Don't use the workday skill.
