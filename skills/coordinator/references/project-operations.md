@@ -77,6 +77,17 @@ belong to the project-wide coordinator.
 4. To change or pause a routine, call `schedule_task` with its `scheduledTaskId` (`enabled: false`
    pauses it). Delete one only when the user asks.
 
+### Suggested routines
+
+Good project-wide defaults to propose during setup when they fit the repo:
+
+- **Verification upkeep** (weekly, for repos with a `verify-*` skill): run
+  `/maintain-verification-skill` in its own worktree/branch, open at most one PR of proven
+  harness or map fixes, and send the coordinator any product regressions it finds.
+- **Gardening buffer** (weekly): scan recent churn for recurring anti-patterns or tech debt and
+  append findings to `<this coordinator's library path>/gardening.md` instead of proposing
+  one-off PRs; report `"nothing new"` until a pattern repeats enough to warrant a structural fix.
+
 ## Fresh start
 
 Because memory is the handoff, the coordinator can start over at any time. When its conversation
