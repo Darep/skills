@@ -232,6 +232,10 @@ This lookup leaves completion reports for T3 to deliver.
 4. For a vague request, ask until you could write the task's done-when line before proposing a
    thread. For a large one, propose a `doc` thread that writes the plan first, and propose the
    `pr` threads from that plan once the user approves it.
+5. If a missing routine from [suggested routines](references/project-operations.md#suggested-routines)
+   would help here (verification upkeep, gardening, PR/CI watch, retro mining, test quality, inbox
+   triage, or upstream watch), suggest it once; record a decline in `Decisions` so you don't ask
+   again.
 
 ## Messages from other threads
 
