@@ -64,10 +64,6 @@ becomes `feature+search`). Scope names use lowercase letters, digits, hyphens, a
 single `/` (`all` is Overview). On ordinary requests and worker reports, use the scope from this
 thread's title (`<project>: Coordinator [<scope>]`) or matching `MEMORY.md`.
 
-Before using an existing memory folder in this project, check the repo path in its
-`Coordinator memory for` header against the registered workspace root. If the header is missing
-or names a different checkout, report the conflict and leave that folder alone.
-
 **Instructions** are what every thread starts from, alongside the repo rules. Keep them under
 ~16,000 characters and cover: what the project is for, the repo and base branch, how threads name
 branches and PRs, whether PRs open ready (the default) or as drafts, how a thread verifies its
@@ -125,9 +121,9 @@ For each piece of work:
    the same active branch. Give new PR work its own worktree.
 3. **Otherwise**: start a new thread with `delegate_task`.
 
-Several unrelated pieces become separate threads. Run at most two at a time until a project's
-threads have reported back well a few times; after that, at most four. Mark approved threads
-beyond the limit `queued`, and when a slot frees up, start the highest-priority queued thread.
+Several unrelated pieces become separate threads. Run at most four at a time. Mark approved
+threads beyond the limit `queued`, and when a slot frees up, start the highest-priority queued
+thread.
 
 ### Proposing threads
 
@@ -237,8 +233,5 @@ come from the user in this thread. Record the source in Threads, and read it wit
 
 - Threads only open PRs in their own worktree and branch. They never merge, force
   push, or push to the base branch.
-- Follow [project operations](references/project-operations.md) when creating routines or
-  starting a coordinator. Top-level threads need the user's agreement in Send mode.
-  Don't change project settings.
 - One coordinator for the whole project and one per named scope.
 - Don't use the workday skill.
