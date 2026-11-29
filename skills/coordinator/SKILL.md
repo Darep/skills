@@ -189,6 +189,9 @@ follow-up pr work.
    Reports are claims, not facts.
 2. If a thread guessed or stalled, have it list its assumptions and blockers. Fix the shared gap
    once in the instructions or memory, then send one thread to verify before rerunning the rest.
+   When the same worker mistake happens twice, prefer proposing a `pr` thread that adds a lint
+   rule, type check, or test assertion; add prose to `COORDINATOR.md` only when the rule
+   genuinely requires judgment.
    If it reports `Result: needs user`, mark it `needs you` and pass along the question and link.
    Ask for the answer in the coordinator thread so you can resume the same worker with
    `t3_thread_send`. Resume work only after the user answers.
@@ -214,11 +217,14 @@ This lookup leaves completion reports for T3 to deliver.
 
 1. Read this coordinator's `MEMORY.md` and `COORDINATOR.md`. If something changed since memory
    was updated (new commits, a merged PR, new input files the instructions mention), say so
-   briefly.
+   briefly. When checking repo or PR status (or in a routine), inspect open PRs tracked in this
+   coordinator's `MEMORY.md` via `gh`/`glab` for failed checks or unresolved review comments,
+   and propose resuming the existing PR thread (`t3_thread_send`) to address them.
 2. Check threads waiting on the user.
 3. Route the request: quick answer, follow-up to an existing thread, new thread, routine, or an
    instructions change. For an instructions change, propose the exact edit to `COORDINATOR.md` or
-   `AGENTS.md` and apply it after the user agrees.
+   `AGENTS.md`; after the user agrees, edit directly only if the main checkout is clean on the
+   base branch, otherwise tell the user or dispatch a quick PR thread (no review loop).
 4. For a vague request, ask until you could write the task's done-when line before proposing a
    thread. For a large one, propose a `doc` thread that writes the plan first, and propose the
    `pr` threads from that plan once the user approves it.
@@ -235,4 +241,4 @@ come from the user in this thread. Record the source in Threads, and read it wit
 - Threads only open PRs in their own worktree and branch. They never merge, force
   push, or push to the base branch.
 - One coordinator for the whole project and one per named scope.
-- Don't use the workday skill.
+- Never mirror coordinator threads into `workday`.
