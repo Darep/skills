@@ -18,10 +18,12 @@ requires a decision that would change the agreed scope.
 
 ## Review loop
 
-A pr thread reviews its own change before it opens the PR, in up to three rounds, unless the
-instructions set another limit or exempt a kind of change. If required review is unavailable,
-report the blocker. Commit the intended changes before the first round so the branch diff
-includes them. Open the PR from the commit that passed review and verification. Each round:
+A pr thread verifies and reviews its own change before opening the PR, in up to three rounds,
+unless the instructions set another limit or exempt a kind of change. Before round 1, verify the
+changes against Done when—including the repo's verification skill (e.g. `.agents/skills/verify-*`)
+when one exists—and commit so the branch diff includes them. Report any check or required review
+you cannot complete as a blocker. Open the PR from the commit that passed both verification and
+review. Each round:
 
 1. Run the `interrogate` skill on the branch's diff against the base branch. Use the brief's Task,
    Why, and Scope, including any decisions from planning, as the intent. From round 2 on, add the
@@ -33,10 +35,10 @@ includes them. Open the PR from the commit that passed review and verification. 
    the scope, a matter of taste, already handled, or in conflict with the instructions or repo
    rules. Report real pre-existing problems outside the agreed scope as follow-ups. Apply any
    review standards the instructions give. Decline an Act on finding only with a concrete reason.
-3. No `fix` findings: verify the reviewed commit against Done when. Open the PR (see "Opening the
-   PR") if verification passes. If it exposes an in-scope defect, handle it like a `fix`
-   finding. Report any check you cannot complete as a blocker.
-4. `fix` findings before the last round: fix them, commit, rerun the checks, and start the next
+3. No `fix` findings: if anything changed since the last Done when run, re-verify the reviewed
+   commit (handling any in-scope defect like a `fix` finding). Once green, open the PR (see
+   "Opening the PR").
+4. `fix` findings before the last round: fix them, commit, rerun Done when, and start the next
    round.
 5. `fix` findings in the last round: stop the review loop and don't open the PR. Push the
    branch and report `Result: rethink needed` with the open findings and what you'd reconsider.

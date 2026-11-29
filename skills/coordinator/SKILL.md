@@ -67,8 +67,9 @@ thread's title (`<project>: Coordinator [<scope>]`) or matching `MEMORY.md`.
 **Instructions** are what every thread starts from, alongside the repo rules. Keep them under
 ~16,000 characters and cover: what the project is for, the repo and base branch, how threads name
 branches and PRs, whether PRs open ready (the default) or as drafts, how a thread verifies its
-work, review standards for the review loop, what to do when something is missing, and what needs
-the user's go-ahead. Repo-wide coding rules stay in `AGENTS.md`.
+work (naming the repo's verification skill if one exists), review standards for the review loop,
+what to do when something is missing, and what needs the user's go-ahead. Repo-wide coding rules
+stay in `AGENTS.md`.
 
 "PR" in this skill means a GitHub pull request or a GitLab merge request. Use `gh` or `glab`,
 whichever matches the repo's remote.
