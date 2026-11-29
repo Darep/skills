@@ -43,19 +43,20 @@ the instructions below. When briefing a PR worker, give it the absolute path to
 
 ## The project
 
-| Part         | Where                                      | Who writes it                                   |
-| ------------ | ------------------------------------------ | ----------------------------------------------- |
-| Instructions | `COORDINATOR.md` in the repo root          | The user; the coordinator proposes edits        |
-| Repo rules   | The repo's `AGENTS.md` / `CLAUDE.md`       | As the repo already does                        |
-| Memory       | `~/work/coordinator/<project>/MEMORY.md`   | The coordinator only                            |
-| Library      | `~/work/coordinator/<project>/library/`    | Threads add files; the coordinator indexes them |
-| Coordinator  | The pinned thread `<project>: Coordinator` |                                                 |
-| Threads      | Child threads of the coordinator           |                                                 |
-| Routines     | T3 scheduled tasks in the project          | The coordinator, after the user's go            |
+| Part         | Where                                                                   | Who writes it                                   |
+| ------------ | ----------------------------------------------------------------------- | ----------------------------------------------- |
+| Instructions | `COORDINATOR.md` in repo root or `~/work/coordinator/<project>/`        | The user; the coordinator proposes edits        |
+| Repo rules   | The repo's `AGENTS.md` / `CLAUDE.md`                                    | As the repo already does                        |
+| Memory       | `~/work/coordinator/<project>/MEMORY.md`                                | The coordinator only                            |
+| Library      | `~/work/coordinator/<project>/library/`                                 | Threads add files; the coordinator indexes them |
+| Coordinator  | The pinned thread `<project>: Coordinator`                              |                                                 |
+| Threads      | Child threads of the coordinator                                        |                                                 |
+| Routines     | T3 scheduled tasks in the project                                       | The coordinator, after the user's go            |
 
 `<project>` is the repo folder's basename. Memory and the library live outside the repo, so they
 never get committed, and they can hold live numbers and conclusions that the tracked instructions
-shouldn't.
+shouldn't. Check `COORDINATOR.md` in the repo root first; when instructions shouldn't be
+committed to a shared repo, keep them untracked at `~/work/coordinator/<project>/COORDINATOR.md`.
 
 **Named scopes** share `COORDINATOR.md` and the repo rules, with their own coordinator thread,
 memory, library, and routines: title `<project>: Coordinator [<scope>]` and directory
@@ -65,11 +66,13 @@ single `/` (`all` is Overview). On ordinary requests and worker reports, use the
 thread's title (`<project>: Coordinator [<scope>]`) or matching `MEMORY.md`.
 
 **Instructions** are what every thread starts from, alongside the repo rules. Keep them under
-~16,000 characters and cover: what the project is for, the repo and base branch, how threads name
-branches and PRs, whether PRs open ready (the default) or as drafts, how a thread verifies its
-work (naming the repo's verification skill if one exists), review standards for the review loop,
-what to do when something is missing, and what needs the user's go-ahead. Repo-wide coding rules
-stay in `AGENTS.md`.
+~16,000 characters and cover: what the project is for, the repo and base branch, owned scope on
+large repos (paths or services, team labels, forge username, and any shared/upstream paths to
+watch), how threads name branches and PRs, whether PRs open ready (the default) or as drafts, how
+a thread verifies its work (naming the repo's verification skill if one exists), review standards
+for the review loop, one-way-door or human-required paths (such as schema migrations, auth,
+billing, infra, or CODEOWNERS-gated shared APIs), what to do when something is missing, and what
+needs the user's go-ahead. Repo-wide coding rules stay in `AGENTS.md`.
 
 "PR" in this skill means a GitHub pull request or a GitLab merge request. Use `gh` or `glab`,
 whichever matches the repo's remote.
@@ -155,7 +158,7 @@ named scope):
 ```
 Project: <project> in <repo path>.
 Coordinator scope: <scope — remit> (named scopes only)
-Read first: <absolute path to the project checkout's COORDINATOR.md, if it exists>,
+Read first: <absolute path to COORDINATOR.md, if it exists>,
 then AGENTS.md (or CLAUDE.md) in your checkout, then
 <this coordinator's MEMORY.md path>. Follow the instructions and repo rules.
 
@@ -216,15 +219,16 @@ This lookup leaves completion reports for T3 to deliver.
 ## On each user message
 
 1. Read this coordinator's `MEMORY.md` and `COORDINATOR.md`. If something changed since memory
-   was updated (new commits, a merged PR, new input files the instructions mention), say so
-   briefly. When checking repo or PR status (or in a routine), inspect open PRs tracked in this
-   coordinator's `MEMORY.md` via `gh`/`glab` for failed checks or unresolved review comments,
-   and propose resuming the existing PR thread (`t3_thread_send`) to address them.
+   was updated (new commits in owned scope, a merged PR, new input files the instructions mention),
+   say so briefly. When checking repo or PR status (or in a routine), inspect open PRs tracked in
+   this coordinator's `MEMORY.md` via `gh`/`glab` for failed checks, merge conflicts, or unresolved
+   review comments, and propose resuming the existing PR thread (`t3_thread_send`) to address them.
 2. Check threads waiting on the user.
 3. Route the request: quick answer, follow-up to an existing thread, new thread, routine, or an
    instructions change. For an instructions change, propose the exact edit to `COORDINATOR.md` or
-   `AGENTS.md`; after the user agrees, edit directly only if the main checkout is clean on the
-   base branch, otherwise tell the user or dispatch a quick PR thread (no review loop).
+   `AGENTS.md`; after the user agrees, edit untracked `~/work/coordinator/<project>/COORDINATOR.md`
+   directly, and edit tracked repo files directly only if the main checkout is clean on the base
+   branch (otherwise tell the user or dispatch a quick PR thread with no review loop).
 4. For a vague request, ask until you could write the task's done-when line before proposing a
    thread. For a large one, propose a `doc` thread that writes the plan first, and propose the
    `pr` threads from that plan once the user approves it.

@@ -10,7 +10,8 @@ pr thread. Trace the current behavior through its callers, and record the smalle
 fix, what it would change, what's out of scope, and how to verify it through the normal entry
 point.
 
-If a choice about existing behavior or scope is still unresolved, ask the user in the pr
+If a choice about existing behavior or scope is still unresolved—or the change touches a
+one-way-door or human-required path listed in `COORDINATOR.md`—ask the user in the pr
 thread before editing. State the options and recommend one. Record the answer in the
 thread's Scope and update Done when to match. Proceed directly when planning leaves no
 scope decision for the user, or once the user answers. Ask again only if new evidence
@@ -45,6 +46,8 @@ review. Each round:
 
 ## Opening the PR
 
-Follow the `opening-a-pr` skill for the forge (`gh` or `glab`), commits, title, body, and
-readiness: it opens PRs ready. If the instructions say to open drafts, open a draft and leave
-marking it ready to the user. The review loop already covers its `interrogate` step.
+Before opening or updating the PR, fetch the base branch and check for drift or merge conflicts;
+if you rebase onto the updated base, rerun Done when on the resulting commit. Follow the
+`opening-a-pr` skill for the forge (`gh` or `glab`), commits, title, body, and readiness: it opens
+PRs ready. If the instructions say to open drafts, open a draft and leave marking it ready to the
+user. The review loop already covers its `interrogate` step.

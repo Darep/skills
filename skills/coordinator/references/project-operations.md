@@ -11,18 +11,22 @@ title for the selected scope (see "The project" in [SKILL.md](../SKILL.md)).
 2. If the scope has no memory, initialize `MEMORY.md` and `library/` in its directory. Use the memory
    template below. For a named scope, seed Summary from the user's remit and relevant project context.
    For the project-wide coordinator, seed `MEMORY.md` from the README, `AGENTS.md`/`CLAUDE.md`,
-   `COORDINATOR.md`, the last ~20 commits, open PRs, and open workday tasks for this repo if
-   the `workday` skill is installed.
+   `COORDINATOR.md`, the last ~20 commits (scoped to owned paths on large repos), open PRs
+   (filtered to `@me` and review requests on active shared repos), and open workday tasks for this
+   repo if the `workday` skill is installed.
 3. Check routines with `list_scheduled_tasks` for the project, and reconcile this coordinator's
    routines with its memory (see [Routines](#routines)).
 4. On the project-wide coordinator's first run only, start one thread right away: area `explore`,
    produces `doc`,
-   task "Explore the repository without changing anything. Write what it is, how it's built and
-   checked, what looks wrong or unfinished, and three to five proposed next threads, each with
-   area, produces, task, and done-when." Its proposed threads become proposals when it reports.
-5. For the project-wide coordinator, if `COORDINATOR.md` is missing, propose one from what you
-   learned, covering the topics under "The project" in [SKILL.md](../SKILL.md). Write it only after
-   the user agrees.
+   task "Explore the repository (or its owned scope if defined) without changing anything. Write
+   what it is, how it's built and checked, what looks wrong or unfinished, and three to five
+   proposed next threads, each with area, produces, task, and done-when." Its proposed threads
+   become proposals when it reports.
+5. For the project-wide coordinator, if neither repo-root `COORDINATOR.md` nor
+   `~/work/coordinator/<project>/COORDINATOR.md` exists, propose one from what you learned,
+   covering the topics under "The project" in [SKILL.md](../SKILL.md) (suggesting the untracked
+   path under `~/work/coordinator/<project>/` on shared repos where root instructions shouldn't be
+   committed). Write it only after the user agrees.
 6. Reply with the Summary, the open questions, and any setup recommendations (instructions,
    routines), and say you're ready.
 
