@@ -31,11 +31,10 @@ Three modes:
 `/coordinator all`, or asking what's going on across projects, is Overview. Saying "send",
 "hand off", or "tell the coordinator" is Send. Otherwise it's Coordinate.
 
-`/coordinator` selects the project-wide coordinator. Start a
-[named scope](references/project-operations.md#named-scopes) in its own top-level thread
-with `/coordinator triage`, `/coordinator performance`, or
-`/coordinator feature/search`. Include its remit after a blank line if it needs context.
-For ordinary requests and worker reports, use the current coordinator thread's scope.
+`/coordinator` selects the project-wide coordinator. Start a named scope in its own top-level
+thread with `/coordinator triage`, `/coordinator performance`, or `/coordinator feature/search`,
+with its remit after a blank line if it needs context. For ordinary requests and worker reports,
+use the current coordinator thread's scope.
 
 Read [project operations](references/project-operations.md) for Send, Overview, starting or
 restarting a coordinator, and creating or changing routines. For ordinary coordination, use
@@ -43,8 +42,6 @@ the instructions below. When briefing a PR worker, give it the absolute path to
 [PR work](references/pr-work.md) from this skill's installed location.
 
 ## The project
-
-These are the project-wide defaults. Named scopes share the same repo instructions and rules.
 
 | Part         | Where                                      | Who writes it                                   |
 | ------------ | ------------------------------------------ | ----------------------------------------------- |
@@ -59,6 +56,13 @@ These are the project-wide defaults. Named scopes share the same repo instructio
 `<project>` is the repo folder's basename. Memory and the library live outside the repo, so they
 never get committed, and they can hold live numbers and conclusions that the tracked instructions
 shouldn't.
+
+**Named scopes** share `COORDINATOR.md` and the repo rules, with their own coordinator thread,
+memory, library, and routines: title `<project>: Coordinator [<scope>]` and directory
+`~/work/coordinator/<project>/scopes/<scope-key>/` (replace `/` with `+`, so `feature/search`
+becomes `feature+search`). Scope names use lowercase letters, digits, hyphens, and an optional
+single `/` (`all` is Overview). On ordinary requests and worker reports, use the scope from this
+thread's title (`<project>: Coordinator [<scope>]`) or matching `MEMORY.md`.
 
 Before using an existing memory folder in this project, check the repo path in its
 `Coordinator memory for` header against the registered workspace root. If the header is missing
@@ -148,19 +152,21 @@ thread report, summarize blockers or proposals and wait for the user's next mess
 - Async. Record the thread in memory as `running`, then end your turn. T3 starts a new
   coordinator run with the thread's report when it finishes; don't wait or poll.
 
-The brief (for a named scope, include its remit and substitute its memory and library paths):
+The brief (use this coordinator's memory and library paths, and include `Coordinator scope` for a
+named scope):
 
 ```
 Project: <project> in <repo path>.
+Coordinator scope: <scope — remit> (named scopes only)
 Read first: <absolute path to the project checkout's COORDINATOR.md, if it exists>,
 then AGENTS.md (or CLAUDE.md) in your checkout, then
-~/work/coordinator/<project>/MEMORY.md. Follow the instructions and repo rules.
+<this coordinator's MEMORY.md path>. Follow the instructions and repo rules.
 
 Task: <one precise question or change>
 Why: <one or two sentences>
 Known inputs from the user: <facts, numbers, decisions>
 Scope: <what's in, what's out>
-Produces: <decision | doc at ~/work/coordinator/<project>/library/<file>.md | pr>
+Produces: <decision | doc at <this coordinator's library path>/<file>.md | pr>
 Done when: <the check that shows it's finished>
 For pr: read <absolute path to references/pr-work.md in the installed coordinator skill>.
 Follow its planning and review instructions. You may start the reviewers interrogate needs.
@@ -209,8 +215,9 @@ This lookup leaves completion reports for T3 to deliver.
 
 ## On each user message
 
-1. Read `MEMORY.md` and `COORDINATOR.md`. If something changed since memory was updated (new
-   commits, a merged PR, new input files the instructions mention), say so briefly.
+1. Read this coordinator's `MEMORY.md` and `COORDINATOR.md`. If something changed since memory
+   was updated (new commits, a merged PR, new input files the instructions mention), say so
+   briefly.
 2. Check threads waiting on the user.
 3. Route the request: quick answer, follow-up to an existing thread, new thread, routine, or an
    instructions change. For an instructions change, propose the exact edit to `COORDINATOR.md` or

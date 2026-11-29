@@ -1,24 +1,10 @@
 # Project operations
 
-## Named scopes
-
-Use the project-wide paths and title by default. For a named scope, use the title
-`<project>: Coordinator [<scope>]` and put `MEMORY.md` and `library/` under
-`~/work/coordinator/<project>/scopes/<scope-key>/`. A scope is one or two slash-separated
-components matching `[a-z0-9][a-z0-9-]*`, with `all` and `project-wide` reserved. Validate the name
-before using it. Replace `/` with `+` in the directory key, so `feature/search` becomes
-`feature+search`. Check the workspace root as usual. If existing named memory has a missing
-or mismatched `Scope: <scope>` line, report the conflict and stop lookup for that scope.
-
-On an ordinary request or worker report, match the current thread id to the project's
-validated coordinator memory. If there's no match, use the canonical thread title to find
-the scope and verify ownership. Stop if entries disagree about which scope the thread owns.
-
 ## Becoming the coordinator
 
 When this thread starts coordinating, on a first run or when taking over, use the memory and
-title for the selected scope. Confirm the current thread is top-level and has no coordinator
-assignment for a different scope.
+title for the selected scope (see "The project" in [SKILL.md](../SKILL.md)). Confirm the current
+thread is top-level and has no coordinator assignment for a different scope.
 
 1. Find an existing coordinator for the same scope (see "Finding the coordinator"). If one
    exists and it isn't this thread, ask the user which one to keep. Don't run two.
@@ -77,20 +63,20 @@ Coordinator thread: <thread id> <thread link>
 
 ## Routines
 
-Routines run as their own threads in the project, then report to the coordinator. For a
-named scope, use the title `<project>: [<scope>] <name>` and include `Coordinator scope: <scope>`
-in the prompt. Give it the scope's memory path and tell Send mode to target that scope.
-Reconcile routines by their scope, using the task id in memory when recorded. Existing
-coordinator routines with no scope go to the project-wide coordinator.
+Routines run as their own threads in the project, then report to the coordinator. Reconcile
+routines by their scope, using the task id in memory when recorded; routines with no scope
+belong to the project-wide coordinator.
 
 1. Propose it like a thread: name, schedule, what each run does, and that every run spends
    tokens whether or not anything changed. Wait for the user's go.
 2. Create it with `schedule_task`: the project's `projectId`, `bindToCurrentThread: false`,
-   `freshSession: true`, a `title` of `<project>: <name>`, and `fixed_time` with `timeOfDay` and
-   `weekdays` for calendar schedules. Write the prompt so it stands alone: `Routine "<name>" for
-   <project>. Read COORDINATOR.md and ~/work/coordinator/<project>/MEMORY.md. <What to check>.
-   Then use the coordinator skill's Send mode, without asking first, to send the coordinator
-   your result in at most three sentences, or "nothing new".`
+   `freshSession: true`, a `title` of `<project>: <name>` (or `<project>: [<scope>] <name>`
+   for a named scope), and `fixed_time` with `timeOfDay` and `weekdays` for calendar schedules.
+   Write the prompt so it stands alone: `Routine "<name>" for <project>.` (add
+   `Coordinator scope: <scope>.` for a named scope) `Read COORDINATOR.md and <this
+   coordinator's MEMORY.md path>. <What to check>. Then use the coordinator skill's Send mode,
+   without asking first, to send the <project-wide | <scope>> coordinator your result in at
+   most three sentences, or "nothing new".`
 3. Record it in memory's Routines with the scheduled task id.
 4. To change or pause a routine, call `schedule_task` with its `scheduledTaskId` (`enabled: false`
    pauses it). Delete one only when the user asks.
@@ -104,9 +90,9 @@ with `freshContext: true` and the message `/coordinator` or `/coordinator <scope
 
 ## Finding the coordinator
 
-1. Check memory ownership as described in [SKILL.md](../SKILL.md) and [Named scopes](#named-scopes).
-   Read `Coordinator thread` from the selected scope's memory. Use `t3_thread_read` to verify its
-   `projectId` and archive state. Stop if the stored thread belongs to a different scope.
+1. Check memory ownership as described in [SKILL.md](../SKILL.md). Read `Coordinator thread`
+   from the selected scope's memory. Use `t3_thread_read` to verify its `projectId` and archive
+   state. Stop if the stored thread belongs to a different scope.
 2. If the stored thread is missing, archived, or in another project, use `t3_thread_list` with
    the project's id and
    scope's title as `titleContains`. Only count threads with that exact title and no
