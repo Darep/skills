@@ -47,7 +47,7 @@ These are the LLM skills that I use.
 
 Adapted for Codex, Claude Code, and OpenCode. `opening-a-pr` comes from the `poteto-mode` playbook of the same name.
 
-`sharpen` is imported verbatim from [pstack at 3dbd22f](https://github.com/cursor/plugins/tree/3dbd22ff12742fb28c9700b9760baa29ed41dc13/pstack). `in-your-own-words` is imported verbatim from [pstack at 101b274](https://github.com/cursor/plugins/tree/101b274dd991f694e1f7024be2157e5f3adf07de/pstack). They need no host-specific adaptations and retain upstream's explicit-invocation setting.
+`sharpen` is imported verbatim from [pstack at bf0c7cd](https://github.com/cursor/plugins/tree/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack). `in-your-own-words` is imported verbatim from [pstack at 101b274](https://github.com/cursor/plugins/tree/101b274dd991f694e1f7024be2157e5f3adf07de/pstack). They need no host-specific adaptations and retain upstream's explicit-invocation setting.
 
 `no-comments` is adapted from [pstack at 4d5593e](https://github.com/cursor/plugins/tree/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack). It keeps explicit invocation and preserves directives that affect builds, execution, or code generation.
 
