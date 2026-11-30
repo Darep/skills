@@ -1,9 +1,9 @@
 ---
-name: interrogate
-description: "Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"challenge this\", \"stress test this code\", \"find blind spots\", or \"tear this apart\". Multiple LLM reviewers challenge changes from independent angles."
+name: panel-review
+description: "Use for \"panel review\", \"multi-model review\", \"second opinion\", or \"adversarial code review\". Multiple LLM reviewers statically review changes from independent angles and synthesize one verdict."
 ---
 
-# Interrogate
+# Panel Review
 
 Spawn one reviewer per configured model to adversarially review code changes. The adversarial signal comes from model diversity, not assigned personas. The deliverable is a synthesized verdict. Do NOT auto-apply changes.
 

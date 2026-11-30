@@ -8,10 +8,11 @@ These are the LLM skills that I use.
 - [audit-tests](skills/audit-tests/SKILL.md) - Audit a PR's tests for mock-testing, over-mocking, weak assertions, and untested behavior.
 - [coordinator](skills/coordinator/SKILL.md) - Run a T3 project: a coordinator thread, worker threads, memory, library, and routines. PR threads review their work with `interrogate` before opening the PR.
 - [council](skills/council/SKILL.md) - Three delegates on different models review the work and score it each round until satisfied.
-- [deep-interrogate](skills/deep-interrogate/SKILL.md) - Adversarial multi-model review of a whole codebase, split into areas and cross-cutting concerns. Requires `interrogate`.
+- [deep-review](skills/deep-review/SKILL.md) - Adversarial multi-model review of a whole codebase, split into areas and cross-cutting concerns. Requires `panel-review`.
 - [falsify](skills/falsify/SKILL.md) - Reality-check review or LLM findings against real code, callers, and operational probability, moving improbable or unreachable ones to Dismissed.
 - [macos-reminders](skills/macos-reminders/SKILL.md) - Create reminders in the macOS Reminders app at a given date and time.
 - [nitpickle](skills/nitpickle/SKILL.md) - Spawn a subagent for a thorough final quality review.
+- [panel-review](skills/panel-review/SKILL.md) - Read-only multi-model adversarial review of a diff or PR, synthesized into one verdict. (Forked from pstack's pre-`ab1f702` `interrogate`, MIT.)
 - [run-ai-clis](skills/run-ai-clis/SKILL.md) - Teach agent to call Codex, OpenCode, and Claude Code so the LLM doesn't resort to guessing or wasting time figuring it out.
 - [workday](skills/workday/SKILL.md) - Track tasks as markdown files in `~/work/workday`: start, update and finish tasks, standups, and syncing.
 

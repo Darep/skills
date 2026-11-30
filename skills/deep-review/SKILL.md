@@ -1,13 +1,13 @@
 ---
-name: deep-interrogate
-description: "Use for \"deep interrogate\", \"interrogate the whole codebase\", or adversarial multi-model review of an entire codebase or large subsystem rather than a diff. Partitions the code into areas, fans out reviewers across models, verifies findings, and returns one verdict."
+name: deep-review
+description: "Use for \"deep review\", \"review the whole codebase\", or adversarial multi-model review of an entire codebase or large subsystem rather than a diff. Partitions the code into areas, fans out reviewers across models, verifies findings, and returns one verdict."
 ---
 
-# Deep Interrogate
+# Deep Review
 
 Adversarially review a whole codebase or a large subsystem. Split it into areas, review each area on a rotating model, add reviewers that follow cross-cutting concerns across area boundaries, verify the findings, and return one verdict. Do NOT auto-apply changes.
 
-This skill reuses the default reviewer models from Step 3 of the `interrogate` skill, and the rubric, code-quality lens, and lead-judgment framework from its `references/` directory. Find that skill in `../interrogate/`, relative to the directory that contains this SKILL.md, not the repository under review. If it is not there, look for the installed `interrogate` skill by name. If you cannot find it, tell the user to install `interrogate` and stop.
+This skill reuses the default reviewer models from Step 3 of the `panel-review` skill, and the rubric, code-quality lens, and lead-judgment framework from its `references/` directory. Find that skill in `../panel-review/`, relative to the directory that contains this SKILL.md, not the repository under review. If it is not there, look for the installed `panel-review` skill by name. If you cannot find it, tell the user to install `panel-review` and stop.
 
 ## Step 1, Scope and purpose
 
@@ -33,7 +33,7 @@ Show the user the area table, the excluded paths, the concerns, and the planned 
 
 ## Step 3, Assign models
 
-Use the reviewer models the user names. Otherwise follow Step 3 of the `interrogate` skill to resolve the panel, including `local.md` beside that skill, and use the effort listed there.
+Use the reviewer models the user names. Otherwise follow Step 3 of the `panel-review` skill to resolve the panel, including `local.md` beside that skill, and use the effort listed there.
 
 That effort counts as a request for extra reasoning. For a model run through `opencode run`, append the effort to the model as a variant, such as `opencode-go/grok-4.7#xhigh`. If OpenCode answers `Variant unavailable`, step down one level at a time (`high`, then `medium`) and say so.
 
@@ -49,7 +49,7 @@ If the host or CLI rejects a model, use the closest available model of the same 
 
 ## Step 4, Fan out
 
-Build every reviewer's prompt from `references/reviewer-prompt.md`, filling in the purpose, the reviewer's brief, the full area table, and the contents of `rubric.md` and `code-quality-review.md` from interrogate's `references/` directory. An area brief is the area's record from Step 2. A concern brief is the concern, the areas it crosses, and the boundaries to trace. Every brief stands alone. A reviewer sees no other reviewer's brief or output.
+Build every reviewer's prompt from `references/reviewer-prompt.md`, filling in the purpose, the reviewer's brief, the full area table, and the contents of `rubric.md` and `code-quality-review.md` from `panel-review`'s `references/` directory. An area brief is the area's record from Step 2. A concern brief is the concern, the areas it crosses, and the boundaries to trace. Every brief stands alone. A reviewer sees no other reviewer's brief or output.
 
 Paste the full text of `rubric.md` and `code-quality-review.md` into each prompt. Do not pass their paths. A CLI reviewer may not be allowed to read files outside the repository under review, and `opencode run` refuses those reads in non-interactive mode.
 
@@ -83,7 +83,7 @@ If there are too many findings to check yourself, spawn read-only verifier subag
 
 You are the lead reviewer, a pragmatic senior engineer, not a neutral aggregator. A finding raised independently by two models, or by an area reviewer and a concern reviewer, is the highest signal.
 
-Read `lead-judgment.md` from interrogate's `references/` directory and apply it, with these changes, because it was written for a diff:
+Read `lead-judgment.md` from `panel-review`'s `references/` directory and apply it, with these changes, because it was written for a diff:
 
 - Reviewers here read existing code in full, not a diff. Do not dismiss a finding because the author didn't touch the code or because the reviewer could not see the call chain.
 - A pattern repeated across the codebase is a finding, not missing context. When areas share the same flaw, report it once as a systemic issue.
