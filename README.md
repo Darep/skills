@@ -39,7 +39,7 @@ These are the LLM skills that I use.
 - [blast-radius](skills/blast-radius/SKILL.md) - Trace effects beyond a diff and verify its key safety assumption.
 - [create-verification-skill](skills/create-verification-skill/SKILL.md) - Create a repo-specific skill for repeatable app verification.
 - [maintain-verification-skill](skills/maintain-verification-skill/SKILL.md) - Keep a verification skill and its feature map accurate as the app changes.
-- [how](skills/how/SKILL.md) - Explain how a subsystem works, with parallel explorers for larger questions.
+- [how](skills/how/SKILL.md) - Explain how a subsystem works.
 - [sharpen](skills/sharpen/SKILL.md) - Deepen a task's approach and rewrite the prompt.
 - [in-your-own-words](skills/in-your-own-words/SKILL.md) - Restate the user's goals and the problem they want to solve.
 - [unslop](skills/unslop/SKILL.md) - Edit prose to remove AI writing tells.
