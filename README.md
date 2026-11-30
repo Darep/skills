@@ -35,9 +35,9 @@ These are the LLM skills that I use.
 - [ponytail-help](skills/ponytail-help/SKILL.md) - Quick reference for Ponytail commands, modes, and related skills.
 - [ponytail-review](skills/ponytail-review/SKILL.md) - Diff quality review: bugs, security, load, missing tests, speed, and what to cut.
 
-### [pstack](https://github.com/cursor/plugins/tree/09d06eb4b97a1020ab31e84030e38baf1099c7dc/pstack) by Lauren Tan
+### [pstack](https://github.com/cursor/plugins/tree/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack) by Lauren Tan
 
-- [interrogate](skills/interrogate/SKILL.md) - Adversarial multi-model review of a diff or PR, synthesized into one verdict.
+- [interrogate](skills/interrogate/SKILL.md) - Adversarial multi-model review where findings survive only when a run proves them.
 - [opening-a-pr](skills/opening-a-pr/SKILL.md) - Open focused, ready PRs with ordered commits, stacks, and a briefing-style title and body.
 - [blast-radius](skills/blast-radius/SKILL.md) - Trace effects beyond a diff and verify its key safety assumption.
 - [create-verification-skill](skills/create-verification-skill/SKILL.md) - Create a repo-specific skill for repeatable app verification.
@@ -50,11 +50,9 @@ These are the LLM skills that I use.
 
 Adapted for Codex, Claude Code, and OpenCode. `opening-a-pr` comes from the `poteto-mode` playbook of the same name.
 
-`sharpen` is imported verbatim from [pstack at bf0c7cd](https://github.com/cursor/plugins/tree/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack). `in-your-own-words` is imported verbatim from [pstack at 101b274](https://github.com/cursor/plugins/tree/101b274dd991f694e1f7024be2157e5f3adf07de/pstack). They need no host-specific adaptations and retain upstream's explicit-invocation setting.
+`sharpen` and `in-your-own-words` are imported verbatim; they need no host-specific adaptations and retain upstream's explicit-invocation setting. `no-comments` keeps explicit invocation and preserves directives that affect builds, execution, or code generation.
 
-`no-comments` is adapted from [pstack at 4d5593e](https://github.com/cursor/plugins/tree/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack). It keeps explicit invocation and preserves directives that affect builds, execution, or code generation.
-
-Deviation from upstream: `interrogate` and `unslop` do not set `disable-model-invocation`, because Claude Code blocks one skill from running a skill with that flag. `unslop` triggers only on request instead of always.
+Deviation from upstream: `unslop` does not set `disable-model-invocation`, because Claude Code blocks one skill from running a skill with that flag, and it triggers only on request instead of always.
 
 ### [Cursor Team Kit](https://github.com/cursor/plugins/tree/ecc249f1e306fc64ddf83c7bed16cacf7c2239db/cursor-team-kit) by Cursor (MIT)
 

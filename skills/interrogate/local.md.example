@@ -1,0 +1,6 @@
+Copy this file to `local.md` in this directory to replace the adversary table in `SKILL.md`.
+
+| Adversary | Default model | Effort |
+|-----------|---------------|--------|
+| Adversary A | Claude Opus 5.5 | xhigh |
+| Adversary B | GPT 6.1 Sol | high |

@@ -262,6 +262,12 @@ Non-interactive:
 claude -p --model claude-opus-5-5 --effort xhigh "<prompt>"
 ```
 
+Allow Claude to edit files and run commands non-interactively (for example inside an isolated worktree):
+
+```bash
+claude -p --permission-mode auto --model claude-opus-5-5 --effort xhigh "<prompt>"
+```
+
 JSON output:
 
 ```bash
