@@ -43,6 +43,23 @@ Add `node_modules/` and `build/` to `.gitignore`.
 
 Number figures by chapter (`Figure 3-2`) in the text itself. [concepts.md](concepts.md) covers what a caption says and how large a figure's labels must be.
 
+### Cover
+
+The cover is a label set, not prose. Fill the four divs in this form:
+
+| Div | Content |
+|---|---|
+| `cover-kicker` | The series name, such as `Inside Acme` |
+| `cover-title` | The subject, one or two words |
+| `cover-sub` | One line that says what the book is for, written for a person |
+| `cover-meta` | The snapshot date, written once as month name, day, year |
+
+```html
+<div class="cover-meta">November 24, 2026</div>
+```
+
+Record the source commit, version, and verification method once, in the front matter ([content.md](content.md)).
+
 ## Layout
 
 - The trim size is 7.5 × 9.25 in, with mirrored margins and a wider inside margin.

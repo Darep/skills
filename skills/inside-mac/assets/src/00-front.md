@@ -6,11 +6,7 @@
 
 <div class="cover-sub">A sample book that exercises every layout feature</div>
 
-<div class="cover-meta">
-
-Replace this front matter with your own.
-
-</div>
+<div class="cover-meta">November 24, 2026</div>
 </div>
 
 <div class="toc-page">
