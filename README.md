@@ -9,6 +9,7 @@ These are the LLM skills that I use.
 - [coordinator](skills/coordinator/SKILL.md) - Run a T3 project: a coordinator thread, worker threads, memory, library, and routines. PR threads review their work with `interrogate` before opening the PR.
 - [council](skills/council/SKILL.md) - Three delegates on different models review the work and score it each round until satisfied.
 - [deep-interrogate](skills/deep-interrogate/SKILL.md) - Adversarial multi-model review of a whole codebase, split into areas and cross-cutting concerns. Requires `interrogate`.
+- [falsify](skills/falsify/SKILL.md) - Reality-check review or LLM findings against real code, callers, and operational probability, moving improbable or unreachable ones to Dismissed.
 - [macos-reminders](skills/macos-reminders/SKILL.md) - Create reminders in the macOS Reminders app at a given date and time.
 - [nitpickle](skills/nitpickle/SKILL.md) - Spawn a subagent for a thorough final quality review.
 - [run-ai-clis](skills/run-ai-clis/SKILL.md) - Teach agent to call Codex, OpenCode, and Claude Code so the LLM doesn't resort to guessing or wasting time figuring it out.
