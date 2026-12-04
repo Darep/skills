@@ -72,3 +72,4 @@ Deviation from upstream: `interrogate` and `unslop` do not set `disable-model-in
 
 - [bro](skills/bro/SKILL.md) - Re-explain the previous assistant message, or pasted text, in plain language. ([luchasarie/bro-skill](https://github.com/luchasarie/bro-skill), MIT)
 - [i-have-adhd](skills/i-have-adhd/SKILL.md) - Shape responses for ADHD-friendly reading with clear actions, numbered steps, and fewer tangents. ([ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd), MIT)
+- [plan-miikka](skills/plan-miikka/SKILL.md) - Agree the shape of a change before editing, then execute it in reviewed phases. ([miikkajs/plan-mode](https://github.com/miikkajs/plan-mode/tree/9d10fc22149640e7eb13bb3336230000f6c769e2) by Miikka Salomaa, MIT)
