@@ -29,6 +29,7 @@ dynamic workflows.
   - non-interactive review -> `codex review` or `codex exec review`
   - set repo root -> `--cd <dir>`
   - allow edits -> `--sandbox workspace-write`
+  - run outside a git repo -> `--skip-git-repo-check`
   - machine-readable stream -> `--json`
   - save final answer -> `--output-last-message <file>`
   - `gpt 6.1 sol` -> `-m gpt-6.1-sol`
@@ -51,6 +52,7 @@ dynamic workflows.
   - `grok 4.7` on Zen -> `opencode/grok-4.7`
   - OpenCode Go has no Opus model
   - reasoning effort -> `-m 'provider/model#level'`; valid levels are model-specific
+  - auto-approve permissions -> `--auto`
   - show reasoning blocks -> `--thinking`
 - Claude Code CLI
   - `opus 5.5` -> `claude-opus-5-5`
@@ -192,6 +194,12 @@ Non-interactive with the chosen model:
 
 ```bash
 opencode run -m '<chosen-model>' "<prompt>"
+```
+
+Auto-approve permissions non-interactively (for example inside an isolated worktree):
+
+```bash
+opencode run --auto -m '<chosen-model>' "<prompt>"
 ```
 
 Non-interactive with a selected provider and model:
