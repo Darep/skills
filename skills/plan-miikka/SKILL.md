@@ -1,6 +1,7 @@
 ---
 name: plan-miikka
 description: 'Planning and phased, reviewed execution of code changes. Load it before writing any plan. Use for any change past a one-liner: a feature, refactor, bug fix past one step, anything with a design decision, even when the user never says "plan", every decision is settled and the work arrives as a file list. Use when the user gives the go-ahead to start ("yes", "go ahead", "looks good", or answers to planning questions that end in a go-ahead), before or after a full plan is shown, or when a plan is edited or constrained. Use once an approved plan is being executed. Use before any destructive or irreversible step, run by you or pasted by the user (purge, drop, delete of production rows, `--commit` run, deploy, migration, force push), including inside an approved runbook and after an opt-out. Do not use for a trivial one-liner (typo, rename, single string, one-line config), or when the user opts out ("just do it", "no plan", "skip planning", "make the change directly"), except for a destructive or irreversible step. Invoke as plan-miikka.'
+disable-model-invocation: true
 license: MIT
 ---
 
