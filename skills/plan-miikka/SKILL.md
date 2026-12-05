@@ -1,7 +1,6 @@
 ---
 name: plan-miikka
-description: >
-  Use when user says "plan-miikka". Planning and phased, reviewed execution of code changes. Load it before writing any plan. Do not use for a trivial one-liner (typo, rename, single string, one-line config), or when the user opts out ("just do it", "no plan", "skip planning", "make the change directly"), except for a destructive or irreversible step.'
+description: Planning and phased, reviewed execution of code changes. Available only when the user explicitly invokes plan-miikka.
 disable-model-invocation: true
 license: MIT
 ---
