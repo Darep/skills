@@ -11,7 +11,6 @@ These are the LLM skills that I use.
 - [deep-interrogate](skills/deep-interrogate/SKILL.md) - Adversarial multi-model review of a whole codebase, split into areas and cross-cutting concerns. Requires `interrogate`.
 - [falsify](skills/falsify/SKILL.md) - Reality-check review or LLM findings against real code, callers, and operational probability, moving improbable or unreachable ones to Dismissed.
 - [macos-reminders](skills/macos-reminders/SKILL.md) - Create reminders in the macOS Reminders app at a given date and time.
-- [nitpickle](skills/nitpickle/SKILL.md) - Spawn a subagent for a thorough final quality review.
 - [run-ai-clis](skills/run-ai-clis/SKILL.md) - Teach agent to call Codex, OpenCode, and Claude Code so the LLM doesn't resort to guessing or wasting time figuring it out.
 - [split-to-prs](skills/split-to-prs/SKILL.md) - Split a pile of work into small, reviewer-aligned PRs after the user approves the plan.
 - [workday](skills/workday/SKILL.md) - Track tasks as markdown files in `~/work/workday`: start, update and finish tasks, standups, and syncing.
@@ -31,8 +30,6 @@ These are the LLM skills that I use.
 - [ponytail](skills/ponytail/SKILL.md) - Lazy senior dev mode: the smallest complete change and a reply you understand in one read.
 - [ponytail-audit](skills/ponytail-audit/SKILL.md) - Whole-repo quality audit: bugs, security, load, missing tests, speed, and what to cut.
 - [ponytail-debt](skills/ponytail-debt/SKILL.md) - Ledger of `shortcut:` comments and deliberate shortcuts.
-- [ponytail-gain](skills/ponytail-gain/SKILL.md) - Scoreboard of Ponytail's measured impact from its benchmarks.
-- [ponytail-help](skills/ponytail-help/SKILL.md) - Quick reference for Ponytail commands, modes, and related skills.
 - [ponytail-review](skills/ponytail-review/SKILL.md) - Diff quality review: bugs, security, load, missing tests, speed, and what to cut.
 
 ### [pstack](https://github.com/cursor/plugins/tree/09d06eb4b97a1020ab31e84030e38baf1099c7dc/pstack) by Lauren Tan
@@ -44,13 +41,12 @@ These are the LLM skills that I use.
 - [maintain-verification-skill](skills/maintain-verification-skill/SKILL.md) - Keep a verification skill and its feature map accurate as the app changes.
 - [how](skills/how/SKILL.md) - Explain how a subsystem works.
 - [sharpen](skills/sharpen/SKILL.md) - Deepen a task's approach and rewrite the prompt.
-- [in-your-own-words](skills/in-your-own-words/SKILL.md) - Restate the user's goals and the problem they want to solve.
 - [unslop](skills/unslop/SKILL.md) - Edit prose to remove AI writing tells.
 - [no-comments](skills/no-comments/SKILL.md) - Remove unnecessary code comments and fix the code that needed them.
 
 Adapted for Codex, Claude Code, and OpenCode. `opening-a-pr` comes from the `poteto-mode` playbook of the same name.
 
-`sharpen` is imported verbatim from [pstack at bf0c7cd](https://github.com/cursor/plugins/tree/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack). `in-your-own-words` is imported verbatim from [pstack at 101b274](https://github.com/cursor/plugins/tree/101b274dd991f694e1f7024be2157e5f3adf07de/pstack). They need no host-specific adaptations and retain upstream's explicit-invocation setting.
+`sharpen` is imported verbatim from [pstack at bf0c7cd](https://github.com/cursor/plugins/tree/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack). It retains upstream's explicit-invocation setting.
 
 `no-comments` is adapted from [pstack at 4d5593e](https://github.com/cursor/plugins/tree/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack). It keeps explicit invocation and preserves directives that affect builds, execution, or code generation.
 
@@ -65,7 +61,6 @@ Deviation from upstream: `interrogate` and `unslop` do not set `disable-model-in
 - [codebase-design](skills/codebase-design/SKILL.md) - Shared vocabulary and principles for designing deep modules and clean seams.
 - [grilling](skills/grilling/SKILL.md) - Reusable interview workflow used by the grilling skills.
 - [domain-modeling](skills/domain-modeling/SKILL.md) - Build and sharpen a project's shared domain language and design decisions.
-- [grill-me](skills/grill-me/SKILL.md) - Relentlessly interview the user to sharpen a plan or design.
 - [grill-with-docs](skills/grill-with-docs/SKILL.md) - Sharpen a plan or design while creating ADRs and a glossary.
 - [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) - Scan a codebase for deepening opportunities, render a visual HTML report, and grill through a chosen candidate.
 
