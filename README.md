@@ -2,6 +2,8 @@
 
 These are the LLM skills that I use.
 
+`ponytail`, `ponytail-review`, and `how` run only on request in Claude Code, Codex, Antigravity, and Gemini CLI. Use `$ponytail` in Codex or `/ponytail` in the other tools. Gemini CLI needs the [custom command setup](AGENTS.md#installing).
+
 ## My Skills
 
 - [annotate-plan](skills/annotate-plan/SKILL.md) - Render plans as an annotatable local HTML page with paste-back prompts.

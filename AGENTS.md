@@ -17,12 +17,12 @@ Adaptations, and why:
 
 ## Installing
 
-Symlink each skill into `~/.agents/skills`. The links point at this repo, so pulling updates the installed skills. Codex, OpenCode, and Gemini CLI read that directory.
+Symlink each skill into `~/.agents/skills`. The links point at this repo, so pulling updates the installed skills. Codex, OpenCode, Gemini CLI, and recent Antigravity CLI versions read that directory.
 
-Claude Code and Antigravity don't. If the user runs either, also link into its directory:
+For hosts that don't read the shared directory, also link into their own directory:
 
 - **Claude Code:** `~/.claude/skills`
-- **Antigravity:** `~/.gemini/config/skills`
+- **Antigravity versions without shared discovery:** `~/.gemini/config/skills`
 
 Don't link into an agent's own directory, such as `~/.codex/skills`, if the agent reads `~/.agents/skills`. It would load each skill twice.
 
@@ -34,3 +34,5 @@ mkdir -p "$dir"
 for skill in "$PWD"/skills/*; do ln -sfn "$skill" "$dir"/; done
 for link in "$dir"/*; do [ -e "$link" ] || rm "$link"; done
 ```
+
+For Gemini CLI, run `python3 scripts/install-gemini-commands.py` after linking and after each pull. It disables automatic skill selection for `how`, `ponytail`, and `ponytail-review` and refreshes their global slash commands from the skill bodies. Claude Code and Antigravity use `disable-model-invocation`. Codex uses `policy.allow_implicit_invocation` in `agents/openai.yaml`.
