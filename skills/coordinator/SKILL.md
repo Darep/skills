@@ -7,8 +7,9 @@ description: >
   and gives an overview of every project. Use when the user runs
   /coordinator with or without a scope, /coordinator all, says "be the coordinator",
   asks for a coordinator handoff or cross-project overview, or asks to plan
-  and dispatch work across threads for a project. Requires T3 Code's
-  orchestration tools.
+  and dispatch work across threads for a project. Also handles project catch-ups,
+  founder briefings and weekly priority reviews in an existing coordinator.
+  Requires T3 Code's orchestration tools.
 ---
 
 # Coordinator
@@ -40,6 +41,10 @@ Read [project operations](references/project-operations.md) for Send, Overview, 
 restarting a coordinator, and creating or changing routines. For ordinary coordination, use
 the instructions below. When briefing a PR worker, give it the absolute path to
 [PR work](references/pr-work.md) from this skill's installed location.
+
+For a catch-up or founder request outside the coordinator, use the existing project's
+memory and live sources read-only. Link back to its coordinator. Never take over, rename the
+current thread or initialize a project just to answer a status question.
 
 ## The project
 
@@ -74,8 +79,8 @@ for the review loop, one-way-door or human-required paths (such as schema migrat
 billing, infra, or CODEOWNERS-gated shared APIs), what to do when something is missing, and what
 needs the user's go-ahead. Repo-wide coding rules stay in `AGENTS.md`.
 
-"PR" in this skill means a GitHub pull request or a GitLab merge request. Use `gh` or `glab`,
-whichever matches the repo's remote.
+"PR" in this skill means a GitHub pull request or a GitLab merge request. Use the host’s forge tools
+when available, otherwise `gh` or `glab` for the repo’s remote.
 
 ## Memory
 
@@ -102,6 +107,32 @@ Use the [memory template](references/project-operations.md#memory-template) when
 Rewrite sections in place rather than appending. Fold `done` rows older than three months into
 one line under Decisions. No secrets or tokens. Memory is the handoff: after every report it
 holds everything a fresh session needs, and it only records results the coordinator has checked.
+
+## Keep priorities current
+
+Before a catch-up, priority decision or scheduled briefing, and when a report changes state:
+
+- Check the current base branch and relevant tracker items, PRs and project Workday files.
+  Match by repo and issue/PR URL, including linked tasks and stacked changes. Page through
+  the full scope for a backlog audit. Check previously tracked items missing from open lists
+  individually. Preserve unchecked follow-ups when a PR lands. A closed PR can be superseded,
+  abandoned or still need work. A worker finishing a draft doesn't mean it shipped.
+- The tracker owns engineering scope, the forge owns PR state, Workday owns personal actions,
+  and coordinator memory owns decisions, priorities, dependencies and next checks. Link to the
+  original instead of copying a second task list. Use the workday skill when updating authorized
+  tasks. Never infer a founder decision from an agent suggestion.
+- In the coordinator thread, reconcile memory in place. Retire obsolete questions, reminders
+  and next actions, preserve the reason for superseded decisions in history, and update the
+  checked date and source coverage. Preserve unverified items and flag stale or inaccessible
+  sources explicitly. Workers and routines send evidence back, never write coordinator memory.
+- For “I'm back” answer with the current objective, what's changed since the last check,
+  the biggest blocker, and one concrete action with its link. Include a decision only if it
+  needs the user. Avoid a backlog dump.
+
+If the project-wide `COORDINATOR.md` sets `Solo founder mode: enabled`, read
+[solo founder](references/solo-founder.md) before prioritizing, proposing work, handling
+founder reports or running founder routines. Named scopes keep their assigned remit.
+Other projects keep ordinary coordination.
 
 ## Threads
 
@@ -218,11 +249,11 @@ This lookup leaves completion reports for T3 to deliver.
 
 ## On each user message
 
-1. Read this coordinator's `MEMORY.md` and `COORDINATOR.md`. If something changed since memory
-   was updated (new commits in owned scope, a merged PR, new input files the instructions mention),
-   say so briefly. When checking repo or PR status (or in a routine), inspect open PRs tracked in
-   this coordinator's `MEMORY.md` via `gh`/`glab` for failed checks, merge conflicts, or unresolved
-   review comments, and propose resuming the existing PR thread (`t3_thread_send`) to address them.
+1. Read this coordinator's `MEMORY.md` and `COORDINATOR.md`. Check for relevant changes since
+   the last update and reconcile them as above. For PR status, inspect tracked PRs for failed
+   checks, conflicts and unresolved comments. Propose resuming the existing PR thread for
+   actionable blockers. On a routine report, apply its evidence and return only the requested
+   brief or alert. Don't start workers or suggest new routines on a scheduled run.
 2. Check threads waiting on the user.
 3. Route the request: quick answer, follow-up to an existing thread, new thread, routine, or an
    instructions change. For an instructions change, propose the exact edit to `COORDINATOR.md` or

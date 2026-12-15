@@ -16,7 +16,9 @@ title for the selected scope (see "The project" in [SKILL.md](../SKILL.md)).
    repo if the `workday` skill is installed.
 3. Check routines with `list_scheduled_tasks` for the project, and reconcile this coordinator's
    routines with its memory (see [Routines](#routines)).
-4. On the project-wide coordinator's first run only, start one thread right away: area `explore`,
+4. On the project-wide coordinator's first run only, if solo founder mode is enabled, start with
+   the [founder briefing](solo-founder.md) and propose exploration only if needed. Otherwise
+   start one thread right away: area `explore`,
    produces `doc`,
    task "Explore the repository (or its owned scope if defined) without changing anything. Write
    what it is, how it's built and checked, what looks wrong or unfinished, and three to five
@@ -68,7 +70,13 @@ Routines run as their own threads in the project, then report to the coordinator
 something new. Reconcile routines by their scope, using the task id in memory when recorded;
 routines with no scope belong to the project-wide coordinator.
 
-1. Propose it like a thread: name, schedule, and what each run does. Wait for the user's go.
+1. For [solo founder routines](solo-founder.md), use the same scheduling and approval process.
+   A due morning, planning or review brief counts as a change even with no repository activity.
+   Check the date and last delivered period to suppress duplicate runs. Alerts remain silent
+   without a new actionable signal. Check dates and prior alerts even if the forge is quiet.
+   Check existing task IDs before adding a schedule. Update existing matches in place.
+   Verify the time zone, weekdays and next run after saving.
+   Propose it like a thread: name, schedule, and what each run does. Wait for the user's go.
 2. Create it with `schedule_task`: the project's `projectId`, `bindToCurrentThread: false`,
    `freshSession: true`, a `title` of `<project>: <name>` (or `<project>: [<scope>] <name>`
    for a named scope), and `fixed_time` with `timeOfDay` and `weekdays` for calendar schedules.
@@ -79,7 +87,7 @@ routines with no scope belong to the project-wide coordinator.
    coordinator's MEMORY.md path>. First run <deterministic gate>; if nothing changed, stop
    without messaging the coordinator. Otherwise <what to check>, then use the coordinator skill's
    Send mode to send the <project-wide | <scope>> coordinator your result in at most three
-   sentences.`
+   sentences or the requested founder brief with evidence links.`
 3. Record it in memory's Routines with the scheduled task id.
 4. To change or pause a routine, call `schedule_task` with its `scheduledTaskId` (`enabled: false`
    pauses it). Delete one only when the user asks.
@@ -139,8 +147,9 @@ In Send mode, from any thread in the project:
    unqualified handoff goes to the project-wide coordinator.
 2. Write the message: `[from thread <this thread's link>]`, then at most three plain sentences on
    what the work is, where it stands, and what's left or what to decide. No secrets or tokens.
-3. Send it with `t3_thread_send` and `mode: "queue"`, then reply with the sent summary and the
-   coordinator's link.
+   Founder routines may include the required brief and evidence links.
+3. Send it with `t3_thread_send` and `mode: "queue"`. For a user handoff, reply with the sent
+   summary and coordinator's link. A scheduled worker stops after successful delivery.
 4. If the requested scope has no coordinator, offer to start one. On a yes, use `t3_thread_launch`
    in the project with the scope's title and the matching `/coordinator` command, followed by
    a blank line and the summary from step 2. On a routine run, report the missing coordinator and stop.
