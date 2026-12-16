@@ -17,37 +17,40 @@ thread's Scope and update Done when to match. Proceed directly when planning lea
 scope decision for the user, or once the user answers. Ask again only if new evidence
 requires a decision that would change the agreed scope.
 
-## Review loop
+## Verification and review
 
-A pr thread verifies and reviews its own change before opening the PR, in up to three rounds,
-unless the instructions set another limit or exempt a kind of change. Before round 1, verify the
-changes against Done when—including the repo's verification skill (e.g. `.agents/skills/verify-*`)
-when one exists—and commit so the branch diff includes them. Report any check or required review
-you cannot complete as a blocker. Open the PR from the commit that passed both verification and
-review. Each round:
+Use the project's review requirements where specified. Otherwise choose by risk, escalating
+if the actual diff has wider consequences than expected.
 
-1. Run the `interrogate` skill on the branch's diff against the base branch. Use the brief's Task,
-   Why, and Scope, including any decisions from planning, as the intent. From round 2 on, add the
-   earlier rounds' findings and what was done with each, and ask reviewers not to raise a
-   declined finding again unless they bring new evidence.
-2. Triage every Act on and Consider finding as `fix` or `decline`, with a one-line reason. Fix
-   real problems in this change's scope: correctness, security, data loss, broken contracts, and
-   maintainability that would block a real PR. Decline findings that are speculative, outside
-   the scope, a matter of taste, already handled, or in conflict with the instructions or repo
-   rules. Report real pre-existing problems outside the agreed scope as follow-ups. Apply any
-   review standards the instructions give. Decline an Act on finding only with a concrete reason.
-3. No `fix` findings: if anything changed since the last Done when run, re-verify the reviewed
-   commit (handling any in-scope defect like a `fix` finding). Once green, open the PR (see
-   "Opening the PR").
-4. `fix` findings before the last round: fix them, commit, rerun Done when, and start the next
-   round.
-5. `fix` findings in the last round: stop the review loop and don't open the PR. Push the
-   branch and report `Result: rethink needed` with the open findings and what you'd reconsider.
+| Change | Verification | Review |
+| --- | --- | --- |
+| Low-risk docs or trivial correction | Relevant checks | Self-review the diff |
+| Small, isolated behavior change | Focused tests and static checks | One independent reviewer |
+| Normal implementation | Full relevant verification | Full review loop |
+| High-risk or cross-cutting change | Full verification and integration checks | Full review loop |
+
+Verify Done when through the normal entry point, using the repo's verification skill when
+available. Commit and review the diff against the intended base. Give reviewers the task, scope
+decisions and acceptance checks. For an independent review, ask one fresh reviewer to check
+the diff and report findings with evidence. For the full loop, run `interrogate` each round.
+
+## Resolving findings
+
+1. Triage each finding as `fix` or `decline` with a concrete reason, including all Act on
+   and Consider findings. Fix in-scope defects. Report pre-existing issues separately.
+2. Commit fixes and rerun affected checks and Done when. A purely mechanical correction
+   proven by automation needs only a self-check of the correction. Escalate substantive
+   changes after independent review to the full loop. Reassess risk after self-review.
+3. In the full loop, repeat after substantive fixes, including earlier findings and dispositions.
+   Ask for new evidence before reopening a decline. Allow up to three rounds unless the
+   project sets another limit. If a substantive fix is still needed at the limit, stop, push
+   the branch if permitted and report `rethink needed` with the open findings. Leave the PR unopened.
+
+Report unavailable checks or reviews as blockers. Open a PR only for the verified, reviewed commit.
 
 ## Opening the PR
 
-Before opening or updating the PR, fetch the base branch and check for drift or merge conflicts;
-if you rebase onto the updated base, rerun Done when on the resulting commit. Follow the
-`opening-a-pr` skill for the forge (`gh` or `glab`), commits, title, body, and readiness: it opens
-PRs ready. If the instructions say to open drafts, open a draft and leave marking it ready to the
-user. The review loop already covers its `interrogate` step.
+Before opening or updating a PR, fetch the base branch and check for drift or conflicts.
+After a rebase, rerun Done when and review any changed behavior. Follow `opening-a-pr` for
+commits, title, body and publishing. Open ready unless the user or project requests a draft.
+Leave marking a draft ready to the user.

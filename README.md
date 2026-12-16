@@ -8,7 +8,7 @@ These are the LLM skills that I use.
 
 - [annotate-plan](skills/annotate-plan/SKILL.md) - Render plans as an annotatable local HTML page with paste-back prompts.
 - [audit-tests](skills/audit-tests/SKILL.md) - Audit a PR's tests for mock-testing, over-mocking, weak assertions, and untested behavior.
-- [coordinator](skills/coordinator/SKILL.md) - Run a T3 project: a coordinator thread, worker threads, memory, library, and routines. PR threads review their work with `interrogate` before opening the PR.
+- [coordinator](skills/coordinator/SKILL.md) - Coordinate T3 workers with shared memory, dependency tracking and risk-based PR review. Set `Autonomy: balanced` (default), `supervised` or `autonomous` in `COORDINATOR.md`.
 - [council](skills/council/SKILL.md) - Three delegates on different models review the work and score it each round until satisfied.
 - [deep-interrogate](skills/deep-interrogate/SKILL.md) - Adversarial multi-model review of a whole codebase, split into areas and cross-cutting concerns. Requires `interrogate`.
 - [falsify](skills/falsify/SKILL.md) - Reality-check review or LLM findings against real code, callers, and operational probability, moving improbable or unreachable ones to Dismissed.

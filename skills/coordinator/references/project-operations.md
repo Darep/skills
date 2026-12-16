@@ -16,14 +16,9 @@ title for the selected scope (see "The project" in [SKILL.md](../SKILL.md)).
    repo if the `workday` skill is installed.
 3. Check routines with `list_scheduled_tasks` for the project, and reconcile this coordinator's
    routines with its memory (see [Routines](#routines)).
-4. On the project-wide coordinator's first run only, if solo founder mode is enabled, start with
-   the [founder briefing](solo-founder.md) and propose exploration only if needed. Otherwise
-   start one thread right away: area `explore`,
-   produces `doc`,
-   task "Explore the repository (or its owned scope if defined) without changing anything. Write
-   what it is, how it's built and checked, what looks wrong or unfinished, and three to five
-   proposed next threads, each with area, produces, task, and done-when." Its proposed threads
-   become proposals when it reports.
+4. On first project-wide setup with solo founder mode enabled, start with the
+   [founder briefing](solo-founder.md). Otherwise use the context gathered above. If significant
+   gaps remain, route a read-only exploration through the usual sizing and approval rules.
 5. For the project-wide coordinator, if neither repo-root `COORDINATOR.md` nor
    `~/work/coordinator/<project>/COORDINATOR.md` exists, propose one from what you learned,
    covering the topics under "The project" in [SKILL.md](../SKILL.md) (suggesting the untracked
@@ -52,7 +47,7 @@ Coordinator thread: <thread id> <thread link>
 - <question>: <what would resolve it>
 
 ## Threads
-| Who | Area | Title | Produces | Priority | Status | Next | Result | Link |
+| Who | Area | Title | Produces | Priority | Status | Depends on | Next | Result | Link |
 
 ## Library
 - library/<file>: <one line on what it is>, from <thread link>
