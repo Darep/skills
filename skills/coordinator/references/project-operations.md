@@ -3,66 +3,30 @@
 ## Becoming the coordinator
 
 When this thread starts coordinating, on a first run or when taking over, use the memory and
-title for the selected scope (see "The project" in [SKILL.md](../SKILL.md)).
+title for the selected scope (see "Project context" in [SKILL.md](../SKILL.md)).
 
 1. Rename this thread to the scope's title (`t3_thread_update`, `action: "rename"`) and pin
    it (`t3_thread_organize`, `action: "pin"`). Look up its exact title with `t3_thread_list`
    (`titleContains`) and write the id and link to memory.
-2. If the scope has no memory, initialize `MEMORY.md` and `library/` in its directory. Use the memory
-   template below. For a named scope, seed Summary from the user's remit and relevant project context.
+2. If the scope has no memory, initialize `MEMORY.md` and `library/` in its directory. Use the
+   [memory template](memory.md). For a named scope, seed Summary from the user's remit and relevant project context.
    For the project-wide coordinator, seed `MEMORY.md` from the README, `AGENTS.md`/`CLAUDE.md`,
    `COORDINATOR.md`, the last ~20 commits (scoped to owned paths on large repos), open PRs
    (filtered to `@me` and review requests on active shared repos), and open workday tasks for this
    repo if the `workday` skill is installed.
 3. Check routines with `list_scheduled_tasks` for the project, and reconcile this coordinator's
    routines with its memory (see [Routines](#routines)).
-4. On the project-wide coordinator's first run only, if solo founder mode is enabled, start with
-   the [founder briefing](solo-founder.md) and propose exploration only if needed. Otherwise
-   start one thread right away: area `explore`,
-   produces `doc`,
-   task "Explore the repository (or its owned scope if defined) without changing anything. Write
-   what it is, how it's built and checked, what looks wrong or unfinished, and three to five
-   proposed next threads, each with area, produces, task, and done-when." Its proposed threads
-   become proposals when it reports.
+4. On first project-wide setup with solo founder mode enabled, start with the
+   [founder briefing](solo-founder.md). Otherwise propose read-only exploration only
+   if significant gaps remain.
 5. For the project-wide coordinator, if neither repo-root `COORDINATOR.md` nor
    `~/work/coordinator/<project>/COORDINATOR.md` exists, propose one from what you learned,
-   covering the topics under "The project" in [SKILL.md](../SKILL.md) (suggesting the untracked
-   path under `~/work/coordinator/<project>/` on shared repos where root instructions shouldn't be
-   committed). Write it only after the user agrees.
+   using the untracked path on shared repos when appropriate. Cover purpose, base branch,
+   owned paths and upstream dependencies, branch and PR conventions, verification skills,
+   review standards, supervised dispatch if desired and decisions requiring the user
+   (such as migrations or shared APIs). Keep repo rules in `AGENTS.md`. Write only after approval.
 6. Reply with the Summary, the open questions, and any setup recommendations (instructions,
    routines), and say you're ready.
-
-## Memory template
-
-For named scopes, add `Scope: <scope>` above `Coordinator thread`.
-
-```markdown
-# <project>
-
-Coordinator memory for <repo path>. Updated <YYYY-MM-DD>.
-Coordinator thread: <thread id> <thread link>
-
-## Summary
-2 to 5 sentences: what the project is, where it stands, what's next.
-
-## Decisions
-- YYYY-MM-DD <what the user decided, and why if it isn't obvious>
-
-## Open questions
-- <question>: <what would resolve it>
-
-## Threads
-| Who | Area | Title | Produces | Priority | Status | Next | Result | Link |
-
-## Library
-- library/<file>: <one line on what it is>, from <thread link>
-
-## Routines
-| Name | Schedule | What it does | Scheduled task id |
-
-## Next checks
-- YYYY-MM-DD <what to look at, and why then>
-```
 
 ## Routines
 
