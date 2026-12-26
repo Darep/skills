@@ -19,7 +19,7 @@ These are the LLM skills that I use.
 
 ## Community Skills
 
-### [Inside Macintosh](https://github.com/tomdale/inside-mac/tree/a49cd126fe7a640fd8a085fdc1b28cc4aac6339a) by Tom Dale (MIT)
+### [Inside Macintosh](https://github.com/tomdale/inside-mac/tree/22fc311f2181c3c7a1212f439b1dd18e6aca632e) by Tom Dale (MIT)
 
 - [inside-mac](skills/inside-mac/SKILL.md) - Plan, write, review, and render developer documentation in the Inside Macintosh style, including a print-quality PDF book.
 
