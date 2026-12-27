@@ -35,4 +35,4 @@ for skill in "$PWD"/skills/*; do ln -sfn "$skill" "$dir"/; done
 for link in "$dir"/*; do [ -e "$link" ] || rm "$link"; done
 ```
 
-For Gemini CLI, run `python3 scripts/install-gemini-commands.py` after linking and after each pull. It disables automatic skill selection for `how`, `ponytail`, and `ponytail-review` and refreshes their global slash commands from the skill bodies. Claude Code and Antigravity use `disable-model-invocation`. Codex uses `policy.allow_implicit_invocation` in `agents/openai.yaml`.
+For Gemini CLI, run `python3 scripts/install-gemini-commands.py` after linking and after each pull. It disables automatic skill selection for `babysit-pr`, `full-stop`, `how`, `ponytail`, and `ponytail-review` and refreshes their global slash commands from the skill bodies. Claude Code and Antigravity use `disable-model-invocation`. Codex uses `policy.allow_implicit_invocation` in `agents/openai.yaml`.
