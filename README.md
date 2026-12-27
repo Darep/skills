@@ -41,13 +41,7 @@ These are the LLM skills that I use.
 - [unslop](skills/unslop/SKILL.md) - Edit prose to remove AI writing tells.
 - [no-comments](skills/no-comments/SKILL.md) - Remove unnecessary code comments and fix the code that needed them.
 
-Adapted for Codex, Claude Code, and OpenCode. `opening-a-pr` comes from the `poteto-mode` playbook of the same name.
-
-`sharpen` is imported verbatim from [pstack at bf0c7cd](https://github.com/cursor/plugins/tree/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack). It retains upstream's explicit-invocation setting.
-
-`no-comments` is adapted from [pstack at 4d5593e](https://github.com/cursor/plugins/tree/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack). It keeps explicit invocation and preserves directives that affect builds, execution, or code generation.
-
-Deviation from upstream: `interrogate` and `unslop` do not set `disable-model-invocation`, because Claude Code blocks one skill from running a skill with that flag. `unslop` triggers only on request instead of always.
+Adapted for Codex, Claude Code, and OpenCode.
 
 ### [Cursor Team Kit](https://github.com/cursor/plugins/tree/ecc249f1e306fc64ddf83c7bed16cacf7c2239db/cursor-team-kit) by Cursor (MIT)
 
