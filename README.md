@@ -44,6 +44,12 @@ These are the LLM skills that I use.
 
 Adapted for Codex, Claude Code, and OpenCode.
 
+### [tstack](https://github.com/t3dotgg/tstack/tree/b4260d887cf22bd26617cdf86847138577d46414) by Theo Browne (MIT)
+
+- [catch-up](skills/catch-up/SKILL.md) - Re-enter an old thread: check if the work is still needed, then either close and clean up or rebase and give a 15-second ELI5.
+
+Adapted for GitHub and GitLab (`gh`/`glab`), explicit invocation (`disable-model-invocation` and `agents/openai.yaml`), and the `leaving-a-pr-comment` skill.
+
 ### [Cursor Team Kit](https://github.com/cursor/plugins/tree/ecc249f1e306fc64ddf83c7bed16cacf7c2239db/cursor-team-kit) by Cursor (MIT)
 
 - [deslop](skills/deslop/SKILL.md) - Remove AI-generated slop from the branch diff.
