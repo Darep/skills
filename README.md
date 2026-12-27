@@ -5,6 +5,7 @@ These are the LLM skills that I use.
 ## My Skills
 
 - [audit-tests](skills/audit-tests/SKILL.md) - Audit a PR's tests for mock-testing, over-mocking, weak assertions, and untested behavior.
+- [babysit-pr](skills/babysit-pr/SKILL.md) - Take an existing PR or MR through conflicts, review comments and CI. Leave the merge to you.
 - [coordinator](skills/coordinator/SKILL.md) - Coordinate T3 workers across sessions, track approved outcomes and verify their combined work. PR review scales with risk.
 - [deep-interrogate](skills/deep-interrogate/SKILL.md) - Adversarial multi-model review of a whole codebase, split into areas and cross-cutting concerns. Requires `interrogate`.
 - [falsify](skills/falsify/SKILL.md) - Reality-check review or LLM findings against real code, callers, and operational probability, moving improbable or unreachable ones to Dismissed.
@@ -45,8 +46,9 @@ Adapted for Codex, Claude Code, and OpenCode.
 
 - [catch-up](skills/catch-up/SKILL.md) - Re-enter an old thread: check if the work is still needed, then either close and clean up or rebase and give a 15-second ELI5.
 - [council](skills/council/SKILL.md) - Three models from different providers review the work until all are satisfied or reach the score you set with `council N`.
+- [full-stop](skills/full-stop/SKILL.md) - Finish and verify a change, open or update its PR or MR, then run `babysit-pr` until it's ready for you to merge.
 
-`council` is unchanged from upstream. Only `catch-up` is adapted for GitHub and GitLab (`gh`/`glab`), explicit invocation (`disable-model-invocation` and `agents/openai.yaml`), and the `leaving-a-pr-comment` skill.
+`council` is unchanged from upstream. `catch-up` is adapted for GitHub and GitLab (`gh`/`glab`), explicit invocation (`disable-model-invocation` and `agents/openai.yaml`), and the `leaving-a-pr-comment` skill.
 
 ### [Cursor Team Kit](https://github.com/cursor/plugins/tree/ecc249f1e306fc64ddf83c7bed16cacf7c2239db/cursor-team-kit) by Cursor (MIT)
 
