@@ -6,7 +6,6 @@ These are the LLM skills that I use.
 
 ## My Skills
 
-- [annotate-plan](skills/annotate-plan/SKILL.md) - Render plans as an annotatable local HTML page with paste-back prompts.
 - [audit-tests](skills/audit-tests/SKILL.md) - Audit a PR's tests for mock-testing, over-mocking, weak assertions, and untested behavior.
 - [coordinator](skills/coordinator/SKILL.md) - Coordinate T3 workers across sessions, track approved outcomes and verify their combined work. PR review scales with risk.
 - [council](skills/council/SKILL.md) - Three delegates on different models review the work and score it each round until satisfied.
