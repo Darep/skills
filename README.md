@@ -8,7 +8,6 @@ These are the LLM skills that I use.
 
 - [audit-tests](skills/audit-tests/SKILL.md) - Audit a PR's tests for mock-testing, over-mocking, weak assertions, and untested behavior.
 - [coordinator](skills/coordinator/SKILL.md) - Coordinate T3 workers across sessions, track approved outcomes and verify their combined work. PR review scales with risk.
-- [council](skills/council/SKILL.md) - Three delegates on different models review the work and score it each round until satisfied.
 - [deep-interrogate](skills/deep-interrogate/SKILL.md) - Adversarial multi-model review of a whole codebase, split into areas and cross-cutting concerns. Requires `interrogate`.
 - [falsify](skills/falsify/SKILL.md) - Reality-check review or LLM findings against real code, callers, and operational probability, moving improbable or unreachable ones to Dismissed.
 - [leaving-a-pr-comment](skills/leaving-a-pr-comment/SKILL.md) - Write direct, grounded PR/MR and issue comments on GitHub and GitLab with pre-post checks.
@@ -47,8 +46,9 @@ Adapted for Codex, Claude Code, and OpenCode.
 ### [tstack](https://github.com/t3dotgg/tstack/tree/b4260d887cf22bd26617cdf86847138577d46414) by Theo Browne (MIT)
 
 - [catch-up](skills/catch-up/SKILL.md) - Re-enter an old thread: check if the work is still needed, then either close and clean up or rebase and give a 15-second ELI5.
+- [council](skills/council/SKILL.md) - Three models from different providers review the work until all are satisfied or reach the score you set with `council N`.
 
-Adapted for GitHub and GitLab (`gh`/`glab`), explicit invocation (`disable-model-invocation` and `agents/openai.yaml`), and the `leaving-a-pr-comment` skill.
+`council` is unchanged from upstream. Only `catch-up` is adapted for GitHub and GitLab (`gh`/`glab`), explicit invocation (`disable-model-invocation` and `agents/openai.yaml`), and the `leaving-a-pr-comment` skill.
 
 ### [Cursor Team Kit](https://github.com/cursor/plugins/tree/ecc249f1e306fc64ddf83c7bed16cacf7c2239db/cursor-team-kit) by Cursor (MIT)
 
