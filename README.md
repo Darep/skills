@@ -54,14 +54,6 @@ Deviation from upstream: `interrogate` and `unslop` do not set `disable-model-in
 
 - [deslop](skills/deslop/SKILL.md) - Remove AI-generated slop from the branch diff.
 
-### [Skills for Real Engineers](https://github.com/mattpocock/skills) by Matt Pocock (MIT)
-
-- [codebase-design](skills/codebase-design/SKILL.md) - Shared vocabulary and principles for designing deep modules and clean seams.
-- [grilling](skills/grilling/SKILL.md) - Reusable interview workflow used by the grilling skills.
-- [domain-modeling](skills/domain-modeling/SKILL.md) - Build and sharpen a project's shared domain language and design decisions.
-- [grill-with-docs](skills/grill-with-docs/SKILL.md) - Sharpen a plan or design while creating ADRs and a glossary.
-- [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) - Scan a codebase for deepening opportunities, render a visual HTML report, and grill through a chosen candidate.
-
 ### Other
 
 - [bro](skills/bro/SKILL.md) - Re-explain the previous assistant message, or pasted text, in plain language. ([luchasarie/bro-skill](https://github.com/luchasarie/bro-skill), MIT)
