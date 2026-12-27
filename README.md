@@ -11,6 +11,7 @@ These are the LLM skills that I use.
 - [council](skills/council/SKILL.md) - Three delegates on different models review the work and score it each round until satisfied.
 - [deep-interrogate](skills/deep-interrogate/SKILL.md) - Adversarial multi-model review of a whole codebase, split into areas and cross-cutting concerns. Requires `interrogate`.
 - [falsify](skills/falsify/SKILL.md) - Reality-check review or LLM findings against real code, callers, and operational probability, moving improbable or unreachable ones to Dismissed.
+- [leaving-a-pr-comment](skills/leaving-a-pr-comment/SKILL.md) - Write direct, grounded PR/MR and issue comments on GitHub and GitLab with pre-post checks.
 - [macos-reminders](skills/macos-reminders/SKILL.md) - Create reminders in the macOS Reminders app at a given date and time.
 - [run-ai-clis](skills/run-ai-clis/SKILL.md) - Teach agent to call Codex, OpenCode, and Claude Code so the LLM doesn't resort to guessing or wasting time figuring it out.
 - [split-to-prs](skills/split-to-prs/SKILL.md) - Split a pile of work into small, reviewer-aligned PRs after the user approves the plan.
