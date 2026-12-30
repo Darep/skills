@@ -30,7 +30,7 @@ if the diff grows or touches shared contracts.
 
 Before publishing, commit the change and review the diff against the intended base.
 Give reviewers the goal, scope decisions and acceptance checks. In the full loop,
-run `interrogate` each round. Record a fix or decline for each Act on and Consider finding.
+run `interrogate` each round. Record a fix or decline for each finding.
 Fix in-scope defects, give concrete reasons for declines and flag unrelated issues
 separately. Report unavailable required checks or reviews as blockers.
 
