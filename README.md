@@ -7,7 +7,6 @@ These are the LLM skills that I use.
 - [audit-tests](skills/audit-tests/SKILL.md) - Audit a PR's tests for mock-testing, over-mocking, weak assertions, and untested behavior.
 - [babysit-pr](skills/babysit-pr/SKILL.md) - Take an existing PR or MR through conflicts, review comments and CI. Leave the merge to you.
 - [coordinator](skills/coordinator/SKILL.md) - Coordinate T3 workers across sessions, track approved outcomes and verify their combined work. PR review scales with risk.
-- [deep-interrogate](skills/deep-interrogate/SKILL.md) - Adversarial multi-model review of a whole codebase, split into areas and cross-cutting concerns. Requires `interrogate`.
 - [falsify](skills/falsify/SKILL.md) - Reality-check review or LLM findings against real code, callers, and operational probability, moving improbable or unreachable ones to Dismissed.
 - [interrogate](skills/interrogate/SKILL.md) - Adversarial multi-model review of a diff or PR, synthesized into one verdict (forked from pstack).
 - [leaving-a-pr-comment](skills/leaving-a-pr-comment/SKILL.md) - Write direct, grounded PR/MR and issue comments on GitHub and GitLab with pre-post checks.
