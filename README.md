@@ -49,6 +49,10 @@ Adapted for Codex, Claude Code, and OpenCode.
 
 `council` is unchanged from upstream. `catch-up` is adapted for GitHub and GitLab (`gh`/`glab`), explicit invocation (`disable-model-invocation` and `agents/openai.yaml`), and the `leaving-a-pr-comment` skill.
 
+### [Unslop](https://github.com/heydamir/unslop/tree/896748a3220f50b16070b065941d9abba9e9b4f3/skills/unslop) by Damir Sokolovsky ([CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/))
+
+- [unslop-ui](skills/unslop-ui/SKILL.md) - Turn vibecoded, AI-looking UI into a designed interface with its own character. Adapted.
+
 ### [Cursor Team Kit](https://github.com/cursor/plugins/tree/ecc249f1e306fc64ddf83c7bed16cacf7c2239db/cursor-team-kit) by Cursor (MIT)
 
 - [deslop](skills/deslop/SKILL.md) - Remove AI-generated slop from the branch diff.
